@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "morning": true,
   "history": [
     {
@@ -1171,6 +1171,26 @@
       "daily_action": "Notice one moment today when something worked, went well, or moved forward. Pause and name aloud one thing you did not make or choose that allowed it.",
       "evening_question": "What did I notice today that I had not made? Did naming it change how I felt about my own choices?",
       "selection_theme": "surrender"
+    },
+    {
+      "date": "2026-11-29",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "chuangtzu:1",
+      "lead_title": "Transcendental Bliss \u00b7 excerpt",
+      "companion": "dhammapada:v170_172",
+      "companion_title": "The World \u00b7 verses 170\u2013172",
+      "echo": "montaigne:b3_of_managing_the_will_p17",
+      "echo_title": "Of Managing The Will \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 17 \u00b7 sentence 1",
+      "editorial_mode": "ai",
+      "daily_question": "When I notice myself preparing to do something\u2014speak, choose, move\u2014what am I actually certain I have enough of to do it well?",
+      "carry_question": "In one ordinary choice today, can I notice what resources or depth I actually have available to me right now?",
+      "question_theme": "sobriety",
+      "question_family": "inner_life",
+      "question_style": "encounter",
+      "surrender_question": "What story about what I should be able to do am I willing to set down long enough to see what I can actually do?",
+      "daily_action": "Before one decision today, pause and name one thing I actually have\u2014time, attention, support, clarity\u2014and one thing I do not, without shame about either.",
+      "evening_question": "What did I notice about my own scale today, and did staying honest about it change how I moved through something?",
+      "selection_theme": "sobriety"
     }
   ]
 }
