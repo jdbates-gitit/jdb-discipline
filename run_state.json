@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "morning": true,
   "history": [
     {
@@ -1191,6 +1191,26 @@
       "daily_action": "Before one decision today, pause and name one thing I actually have\u2014time, attention, support, clarity\u2014and one thing I do not, without shame about either.",
       "evening_question": "What did I notice about my own scale today, and did staying honest about it change how I moved through something?",
       "selection_theme": "sobriety"
+    },
+    {
+      "date": "2026-11-30",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "montaigne:b3_of_experience_p110",
+      "lead_title": "Of Experience \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 110 \u00b7 sentence 1\u20136",
+      "companion": "heraclitus:35",
+      "companion_title": "Fragment 35",
+      "echo": "dhammapada:v268_270",
+      "echo_title": "The Just \u00b7 verses 268\u2013270",
+      "editorial_mode": "ai",
+      "daily_question": "When I notice myself splitting the world into the purely intellectual and the merely bodily, am I actually seeing what's in front of me, or performing a division that lets me avoid something?",
+      "carry_question": "When I move through today, do I notice the actual mingling of thought and sensation, or am I still performing a split?",
+      "question_theme": "compassion",
+      "question_family": "ethics",
+      "question_style": "honesty",
+      "surrender_question": "What performance of purity\u2014intellectual, spiritual, or physical\u2014might I set aside long enough to see what's actually here?",
+      "daily_action": "Notice one moment today when body and mind act together without conflict. Name it plainly to yourself, without judgment or improvement.",
+      "evening_question": "Did I catch myself dividing the world today? What was I protecting by making that split, and what did I miss?",
+      "selection_theme": "compassion"
     }
   ]
 }
