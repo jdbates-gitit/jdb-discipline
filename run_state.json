@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "morning": true,
   "history": [
     {
@@ -1211,6 +1211,26 @@
       "daily_action": "Notice one moment today when body and mind act together without conflict. Name it plainly to yourself, without judgment or improvement.",
       "evening_question": "Did I catch myself dividing the world today? What was I protecting by making that split, and what did I miss?",
       "selection_theme": "compassion"
+    },
+    {
+      "date": "2026-12-01",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "heraclitus:12",
+      "lead_title": "Fragment 12",
+      "companion": "tao:57",
+      "companion_title": "Chapter 57",
+      "echo": "epictetus:XLIII",
+      "echo_title": "Encheiridion XLIII",
+      "editorial_mode": "ai",
+      "daily_question": "When the Sibyl speaks what matters across a thousand years without ornament, and the sage transforms the kingdom by doing nothing of purpose, what am I actually trying to accomplish by my effort today?",
+      "carry_question": "When I move into something today\u2014a conversation, a task, a difficulty\u2014what am I hoping my effort will make happen?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "tension",
+      "surrender_question": "What if the thing I'm trying to accomplish by trying harder would actually flow more truly if I stopped performing it and trusted something else to move?",
+      "daily_action": "Notice one moment today when you're adding effort or ornament to something that might work better plain. Pause. Try the thing without the extra layer and notice what changes.",
+      "evening_question": "Did I find a moment where less trying or less me in the picture actually made room for something to happen? What was that like?",
+      "selection_theme": "gratitude"
     }
   ]
 }
