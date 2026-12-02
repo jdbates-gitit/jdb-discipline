@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "morning": true,
   "history": [
     {
@@ -1231,6 +1231,26 @@
       "daily_action": "Notice one moment today when you're adding effort or ornament to something that might work better plain. Pause. Try the thing without the extra layer and notice what changes.",
       "evening_question": "Did I find a moment where less trying or less me in the picture actually made room for something to happen? What was that like?",
       "selection_theme": "gratitude"
+    },
+    {
+      "date": "2026-12-02",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "dhammapada:v293_295",
+      "lead_title": "Miscellaneous \u00b7 verses 293\u2013295",
+      "companion": "whitman:myself_50",
+      "companion_title": "Song of Myself \u00b7 section 50",
+      "echo": "chuangtzu:14",
+      "echo_title": "The Circling Sky \u00b7 excerpt",
+      "editorial_mode": "ai",
+      "daily_question": "When the Dhammapada speaks of mindfulness of the body and the cankers ceasing, and Whitman says there is something in him he does not know\u2014wrench'd and sweaty, then calm\u2014what am I actually noticing in my own body right now?",
+      "carry_question": "In an ordinary moment today\u2014waiting, moving, speaking\u2014what does my body actually feel, without naming it first?",
+      "question_theme": "embodiment",
+      "question_family": "wonder",
+      "question_style": "honesty",
+      "surrender_question": "Am I willing to let the body be ordinary and strange at once, rather than proving it is either broken or whole?",
+      "daily_action": "Notice one moment today when your body shifted\u2014breath, temperature, tension, ease\u2014without deciding what it means. Simply name it: sweaty, calm, tight, still. That is enough.",
+      "evening_question": "What did I notice in my body today that I did not expect, and what made that noticing possible?",
+      "selection_theme": "embodiment"
     }
   ]
 }
