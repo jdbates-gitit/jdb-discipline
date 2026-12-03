@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "morning": true,
   "history": [
     {
@@ -1251,6 +1251,26 @@
       "daily_action": "Notice one moment today when your body shifted\u2014breath, temperature, tension, ease\u2014without deciding what it means. Simply name it: sweaty, calm, tight, still. That is enough.",
       "evening_question": "What did I notice in my body today that I did not expect, and what made that noticing possible?",
       "selection_theme": "embodiment"
+    },
+    {
+      "date": "2026-12-03",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "tao:63",
+      "lead_title": "Chapter 63",
+      "companion": "chuangtzu:20",
+      "companion_title": "Mountain Trees \u00b7 excerpt",
+      "echo": "whitman:myself_30",
+      "echo_title": "Song of Myself \u00b7 section 30 \u00b7 excerpt, stanza 1\u20133",
+      "editorial_mode": "ai",
+      "daily_question": "When the Tao speaks of seeing difficulty in what seems easy, and Confucius sings starving with dry wood, what am I actually doing when I call something simple today?",
+      "carry_question": "When I move through a task today, what am I assuming is simple that might actually contain hidden difficulty?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "honesty",
+      "surrender_question": "Am I willing to notice, today, one place where my confidence that I have things in hand might be preventing me from seeing what is actually there?",
+      "daily_action": "Before beginning one ordinary task, pause and name one small thing that could go wrong, could matter, could teach. Then do the task without letting that thought drive you.",
+      "evening_question": "Where did I assume something was easy and discover it was not\u2014and did that discovery change how I moved through it?",
+      "selection_theme": "trust"
     }
   ]
 }
