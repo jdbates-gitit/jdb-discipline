@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "morning": true,
   "history": [
     {
@@ -1271,6 +1271,26 @@
       "daily_action": "Before beginning one ordinary task, pause and name one small thing that could go wrong, could matter, could teach. Then do the task without letting that thought drive you.",
       "evening_question": "Where did I assume something was easy and discover it was not\u2014and did that discovery change how I moved through it?",
       "selection_theme": "trust"
+    },
+    {
+      "date": "2026-12-04",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "epictetus:LI",
+      "lead_title": "Encheiridion LI",
+      "companion": "montaigne:b3_of_experience_p127",
+      "companion_title": "Of Experience \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 127 \u00b7 sentence 1\u20133",
+      "echo": "heraclitus:98",
+      "echo_title": "Fragment 98",
+      "editorial_mode": "ai",
+      "daily_question": "When I catch myself ready with the proof that I should do something, am I actually attending to whether I truly believe it matters?",
+      "carry_question": "What conviction do I already hold but keep defending with proofs instead of living it?",
+      "question_theme": "judgment",
+      "question_family": "agency",
+      "question_style": "experiment",
+      "surrender_question": "Where might I be trying to override something in myself or another person because my reasoning says I should?",
+      "daily_action": "Notice one moment today when you are about to explain or defend why you should do something. Pause. Ask: do I actually want to do this, or am I performing agreement with my own rule?",
+      "evening_question": "What did I notice about the difference between knowing I should do something and actually believing it matters?",
+      "selection_theme": "solitude"
     }
   ]
 }
