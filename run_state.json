@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "morning": true,
   "history": [
     {
@@ -1291,6 +1291,26 @@
       "daily_action": "Notice one moment today when you are about to explain or defend why you should do something. Pause. Ask: do I actually want to do this, or am I performing agreement with my own rule?",
       "evening_question": "What did I notice about the difference between knowing I should do something and actually believing it matters?",
       "selection_theme": "solitude"
+    },
+    {
+      "date": "2026-12-05",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "montaigne:b3_of_managing_the_will_p60",
+      "lead_title": "Of Managing The Will \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 60 \u00b7 sentence 1\u20133",
+      "companion": "dhammapada:v265_267",
+      "companion_title": "The Just \u00b7 verses 265\u2013267",
+      "echo": "tao:81",
+      "echo_title": "Chapter 81 \u00b7 excerpt",
+      "editorial_mode": "ai",
+      "daily_question": "When Montaigne admits he is not displeased by his own unfitness, and the Dhammapada strips away outward form to ask who actually lives a holy life, am I honest about what I actually want today?",
+      "carry_question": "When I move through today, am I actually at peace with a real limit, or performing contentment to avoid the discomfort of genuine effort?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "honesty",
+      "surrender_question": "What if I stopped needing to prove I am either completely committed or wisely resigned, and simply noticed what this particular day actually asks of me?",
+      "daily_action": "Name one small thing today that you genuinely do not do well, and choose not to do it\u2014not because you have given up, but because you have decided something else matters more. Notice the difference between relief and resentment.",
+      "evening_question": "What did I attempt today that was truly mine, and what did I let alone without pretense? Did the difference feel like freedom or like something else?",
+      "selection_theme": "service"
     }
   ]
 }
