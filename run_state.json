@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "morning": true,
   "history": [
     {
@@ -1311,6 +1311,26 @@
       "daily_action": "Name one small thing today that you genuinely do not do well, and choose not to do it\u2014not because you have given up, but because you have decided something else matters more. Notice the difference between relief and resentment.",
       "evening_question": "What did I attempt today that was truly mine, and what did I let alone without pretense? Did the difference feel like freedom or like something else?",
       "selection_theme": "service"
+    },
+    {
+      "date": "2026-12-06",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "tao:31",
+      "lead_title": "Chapter 31",
+      "companion": "whitman:rolling_earth_1",
+      "companion_title": "A Song of the Rolling Earth \u00b7 section 1 \u00b7 excerpt, stanza 16\u201317",
+      "echo": "epictetus:XXVIII",
+      "echo_title": "Encheiridion XXVIII",
+      "editorial_mode": "ai",
+      "daily_question": "When the Tao warns that victory by force leaves the victor standing in the place of mourning, what am I actually trying to win today that might cost me something I did not mean to lose?",
+      "carry_question": "In an ordinary disagreement today, am I trying to win, or trying to understand what actually matters?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "honesty",
+      "surrender_question": "What would I need to stop defending in order to notice whether this victory is worth the cost I cannot yet see?",
+      "daily_action": "Notice one small contest forming today\u2014a conversation, a choice, a judgment\u2014and pause to ask if winning it is worth standing where the victor stands.",
+      "evening_question": "Did I notice today what I was actually trying to win, and did I choose it once I saw the full price?",
+      "selection_theme": "joy"
     }
   ]
 }
