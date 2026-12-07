@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "morning": true,
   "history": [
     {
@@ -1331,6 +1331,26 @@
       "daily_action": "Notice one small contest forming today\u2014a conversation, a choice, a judgment\u2014and pause to ask if winning it is worth standing where the victor stands.",
       "evening_question": "Did I notice today what I was actually trying to win, and did I choose it once I saw the full price?",
       "selection_theme": "joy"
+    },
+    {
+      "date": "2026-12-07",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "chuangtzu:10",
+      "lead_title": "Opening Trunks \u00b7 excerpt",
+      "companion": "heraclitus:111",
+      "companion_title": "Fragment 111",
+      "echo": "dhammapada:v251_253",
+      "echo_title": "Impurity \u00b7 verses 251\u2013253",
+      "editorial_mode": "ai",
+      "daily_question": "When I notice myself certain about what others are doing wrong, am I actually seeing them, or performing the very thing Chuang Tzu warns against?",
+      "carry_question": "When I catch myself ready to name what someone else is doing wrong today, what am I actually certain about?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "tension",
+      "surrender_question": "What would change if I let go of needing to be right about someone else's error today?",
+      "daily_action": "Before speaking about what someone else should do or is doing wrong, I will pause and ask myself: am I seeing this person, or announcing my own virtue?",
+      "evening_question": "When did I notice myself setting up my virtue outside myself today, and what did I actually miss by doing so?",
+      "selection_theme": "uncertainty"
     }
   ]
 }
