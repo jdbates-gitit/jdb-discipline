@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "morning": true,
   "history": [
     {
@@ -1351,6 +1351,26 @@
       "daily_action": "Before speaking about what someone else should do or is doing wrong, I will pause and ask myself: am I seeing this person, or announcing my own virtue?",
       "evening_question": "When did I notice myself setting up my virtue outside myself today, and what did I actually miss by doing so?",
       "selection_theme": "uncertainty"
+    },
+    {
+      "date": "2026-12-08",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "epictetus:XXII",
+      "lead_title": "Encheiridion XXII",
+      "companion": "chuangtzu:12",
+      "companion_title": "The Universe \u00b7 excerpt",
+      "echo": "montaigne:b3_of_managing_the_will_p27",
+      "echo_title": "Of Managing The Will \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 27 \u00b7 sentence 1\u20132",
+      "editorial_mode": "ai",
+      "daily_question": "When I notice someone's status or usefulness shaping how I listen to them, what am I actually afraid I might have to change about myself?",
+      "carry_question": "In a conversation today, can I notice whether I am listening to the person or to their role?",
+      "question_theme": "equality",
+      "question_family": "belonging",
+      "question_style": "encounter",
+      "surrender_question": "What would change if I stopped needing the people who first disagreed with me to eventually admit I was right?",
+      "daily_action": "In one ordinary interaction today, speak what you actually believe without rehearsing how it will land or who it will convince.",
+      "evening_question": "What did I notice about myself when I was not performing\u2014and what was I actually protecting by performing when I did?",
+      "selection_theme": "equality"
     }
   ]
 }
