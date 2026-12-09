@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "morning": true,
   "history": [
     {
@@ -1371,6 +1371,26 @@
       "daily_action": "In one ordinary interaction today, speak what you actually believe without rehearsing how it will land or who it will convince.",
       "evening_question": "What did I notice about myself when I was not performing\u2014and what was I actually protecting by performing when I did?",
       "selection_theme": "equality"
+    },
+    {
+      "date": "2026-12-09",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "heraclitus:114",
+      "lead_title": "Fragment 114",
+      "companion": "whitman:ferry_8",
+      "companion_title": "Crossing Brooklyn Ferry \u00b7 section 8",
+      "echo": "montaigne:b3_of_experience_p116",
+      "echo_title": "Of Experience \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 116 \u00b7 sentence 1\u20132",
+      "editorial_mode": "ai",
+      "daily_question": "When Heraclitus condemns a city that banishes its best, and Whitman celebrates ordinary encounter as fusion, what am I actually rejecting in those around me today?",
+      "carry_question": "Who am I actually seeing when I look at someone today, and who am I refusing to see?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "tension",
+      "surrender_question": "What if the person I am quick to dismiss knows or carries something I need, even if they do not look like what I expected?",
+      "daily_action": "Notice one moment today when someone speaks or acts without trying to impress you. Listen to what they actually say, not to what their station suggests they should mean.",
+      "evening_question": "Did I notice anything today that I would have missed if I had been certain about what someone was worth before they opened their mouth?",
+      "selection_theme": "wonder"
     }
   ]
 }
