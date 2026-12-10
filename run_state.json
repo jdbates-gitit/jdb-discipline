@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "morning": true,
   "history": [
     {
@@ -1390,6 +1390,26 @@
       "surrender_question": "What if the person I am quick to dismiss knows or carries something I need, even if they do not look like what I expected?",
       "daily_action": "Notice one moment today when someone speaks or acts without trying to impress you. Listen to what they actually say, not to what their station suggests they should mean.",
       "evening_question": "Did I notice anything today that I would have missed if I had been certain about what someone was worth before they opened their mouth?",
+      "selection_theme": "wonder"
+    },
+    {
+      "date": "2026-12-10",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "whitman:open_road_4",
+      "lead_title": "Song of the Open Road \u00b7 section 4",
+      "companion": "chuangtzu:7",
+      "companion_title": "How to Govern \u00b7 excerpt",
+      "echo": "epictetus:V",
+      "echo_title": "Encheiridion V \u00b7 excerpt",
+      "editorial_mode": "ai",
+      "daily_question": "When Whitman claims he thinks whoever he sees must be happy, and Chuang Tzu warns against forcing Tao down throats, am I actually meeting people, or performing an idea of them?",
+      "carry_question": "In my next real conversation, am I curious about what this person actually thinks, or performing certainty about who they are?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "encounter",
+      "surrender_question": "What assumption about whether people are worth my genuine attention might I set aside to find out?",
+      "daily_action": "In one conversation today, ask a question I do not already have an answer to, and listen to the actual reply before forming my response.",
+      "evening_question": "When I met someone today, did I actually see them, or was I watching myself meet them?",
       "selection_theme": "wonder"
     }
   ]
