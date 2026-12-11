@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "morning": true,
   "history": [
     {
@@ -1411,6 +1411,26 @@
       "daily_action": "In one conversation today, ask a question I do not already have an answer to, and listen to the actual reply before forming my response.",
       "evening_question": "When I met someone today, did I actually see them, or was I watching myself meet them?",
       "selection_theme": "wonder"
+    },
+    {
+      "date": "2026-12-11",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "dhammapada:v149_151",
+      "lead_title": "Old Age \u00b7 verses 149\u2013151",
+      "companion": "tao:55",
+      "companion_title": "Chapter 55",
+      "echo": "heraclitus:81",
+      "echo_title": "Fragment 81",
+      "editorial_mode": "ai",
+      "daily_question": "When I notice myself hurrying through a routine task, am I actually running from something I see when I slow down?",
+      "carry_question": "In an ordinary moment today, what am I doing with the time I actually have?",
+      "question_theme": "mortality",
+      "question_family": "change",
+      "question_style": "encounter",
+      "surrender_question": "Am I willing to notice one small thing\u2014a task, a conversation, a sensation\u2014without deciding in advance what it should mean?",
+      "daily_action": "Before rushing into the day's first task, pause and name one specific thing in front of you: its texture, color, weight, or sound. Do it without judgment or lesson-making.",
+      "evening_question": "What did I notice when I actually slowed down, and what surprised me about how that changed what mattered?",
+      "selection_theme": "mortality"
     }
   ]
 }
