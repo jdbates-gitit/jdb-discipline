@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "morning": true,
   "history": [
     {
@@ -1471,6 +1471,26 @@
       "daily_action": "Find one ordinary thing\u2014a tree, a cup, a person's face\u2014and look at it for one minute without naming its purpose or meaning to me.",
       "evening_question": "What was different about what I actually saw when I stopped trying to understand it first?",
       "selection_theme": "nature"
+    },
+    {
+      "date": "2026-12-14",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "chuangtzu:9",
+      "lead_title": "Horses' Hoofs \u00b7 excerpt",
+      "companion": "heraclitus:72",
+      "companion_title": "Fragment 72",
+      "echo": "epictetus:XIX",
+      "echo_title": "Encheiridion XIX \u00b7 excerpt",
+      "editorial_mode": "ai",
+      "daily_question": "When I offer help or correction to someone, am I actually removing something they need to find their own way through?",
+      "carry_question": "When I help someone today, can I notice what I am actually trying to fix in them versus what they are trying to find?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "notice",
+      "surrender_question": "What small piece of control over how someone receives or uses my effort am I willing to let go of today?",
+      "daily_action": "Offer one specific help or insight today, then notice without comment how it lands\u2014whether it opens something or closes it. Record only what you observe, not what you wish had happened.",
+      "evening_question": "Did my help today assume I knew what someone needed, or did I actually listen for what they were already reaching for?",
+      "selection_theme": "service"
     }
   ]
 }
