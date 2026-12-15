@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "morning": true,
   "history": [
     {
@@ -1491,6 +1491,26 @@
       "daily_action": "Offer one specific help or insight today, then notice without comment how it lands\u2014whether it opens something or closes it. Record only what you observe, not what you wish had happened.",
       "evening_question": "Did my help today assume I knew what someone needed, or did I actually listen for what they were already reaching for?",
       "selection_theme": "service"
+    },
+    {
+      "date": "2026-12-15",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "epictetus:XXI",
+      "lead_title": "Encheiridion XXI",
+      "companion": "dhammapada:v363_365",
+      "companion_title": "The Monk \u00b7 verses 363\u2013365",
+      "echo": "montaigne:b3_of_experience_p121",
+      "echo_title": "Of Experience \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 121 \u00b7 sentence 4\u20135",
+      "editorial_mode": "ai",
+      "daily_question": "When I hold death daily before my eyes as Epictetus urges, am I actually meeting life more vividly, or rehearsing a story about my own insignificance?",
+      "carry_question": "What am I actually reaching for today that would look different if I remembered it cannot stay?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "possibility",
+      "surrender_question": "Am I willing to notice what I want most\u2014not to judge it, but to see it clearly and ask whether it matches what I say matters?",
+      "daily_action": "Name one small thing you are rushing through or postponing. Slow down and do it with the attention Montaigne describes, as though time were the resource you are actually spending.",
+      "evening_question": "Did slowing down reveal something worth doing, or did it confirm it was not worth my time? What difference did that knowing make?",
+      "selection_theme": "wonder"
     }
   ]
 }
