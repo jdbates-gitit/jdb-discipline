@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "morning": true,
   "history": [
     {
@@ -1511,6 +1511,26 @@
       "daily_action": "Name one small thing you are rushing through or postponing. Slow down and do it with the attention Montaigne describes, as though time were the resource you are actually spending.",
       "evening_question": "Did slowing down reveal something worth doing, or did it confirm it was not worth my time? What difference did that knowing make?",
       "selection_theme": "wonder"
+    },
+    {
+      "date": "2026-12-16",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "tao:48",
+      "lead_title": "Chapter 48",
+      "companion": "heraclitus:24",
+      "companion_title": "Fragment 24",
+      "echo": "epictetus:XXXVI",
+      "echo_title": "Encheiridion XXXVI",
+      "editorial_mode": "ai",
+      "daily_question": "When I notice myself diminishing effort\u2014stepping back, releasing a grip\u2014am I actually seeing what wants to happen, or just tired?",
+      "carry_question": "When I act today, am I serving the thing itself, or something else I want it to accomplish?",
+      "question_theme": "response",
+      "question_family": "agency",
+      "question_style": "experiment",
+      "surrender_question": "What would it be like to release my certainty about what this person or situation needs from me right now?",
+      "daily_action": "In one conversation today, choose one moment to step back\u2014ask a question instead of offering advice, listen instead of planning your response\u2014and notice what becomes visible.",
+      "evening_question": "What did I actually see when I stopped trying to steer? What did I want that I did not name?",
+      "selection_theme": "response"
     }
   ]
 }
