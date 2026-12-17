@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "morning": true,
   "history": [
     {
@@ -1531,6 +1531,26 @@
       "daily_action": "In one conversation today, choose one moment to step back\u2014ask a question instead of offering advice, listen instead of planning your response\u2014and notice what becomes visible.",
       "evening_question": "What did I actually see when I stopped trying to steer? What did I want that I did not name?",
       "selection_theme": "response"
+    },
+    {
+      "date": "2026-12-17",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "heraclitus:36",
+      "lead_title": "Fragment 36",
+      "companion": "chuangtzu:27",
+      "companion_title": "Language \u00b7 excerpt",
+      "echo": "montaigne:b3_of_experience_p12",
+      "echo_title": "Of Experience \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 12 \u00b7 sentence 5",
+      "editorial_mode": "ai",
+      "daily_question": "When Heraclitus names god as the flux itself\u2014day and night, war and peace\u2014and Chuang Tzu watches Confucius shed certainty at sixty, am I actually becoming wiser, or just accumulating a longer list of things I was wrong about?",
+      "carry_question": "What did I believe yesterday that I am less certain of today, and does that feel like loss or like motion?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "tension",
+      "surrender_question": "What opinion of mine am I defending as if its truth depends on my holding it tighter?",
+      "daily_action": "In one conversation today, name something I changed my mind about without rushing to explain why the new view is superior. Notice what happens.",
+      "evening_question": "Did I catch myself building a new certainty to replace the old one, or did I actually live for a moment inside the not-knowing?",
+      "selection_theme": "belonging"
     }
   ]
 }
