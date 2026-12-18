@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "morning": true,
   "history": [
     {
@@ -1551,6 +1551,26 @@
       "daily_action": "In one conversation today, name something I changed my mind about without rushing to explain why the new view is superior. Notice what happens.",
       "evening_question": "Did I catch myself building a new certainty to replace the old one, or did I actually live for a moment inside the not-knowing?",
       "selection_theme": "belonging"
+    },
+    {
+      "date": "2026-12-18",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "dhammapada:v273_275",
+      "lead_title": "The Path \u00b7 verses 273\u2013275",
+      "companion": "whitman:clear_midnight",
+      "companion_title": "A Clear Midnight",
+      "echo": "tao:25",
+      "echo_title": "Chapter 25 \u00b7 excerpt",
+      "editorial_mode": "ai",
+      "daily_question": "When the Dhammapada names the path and Whitman names the soul's free flight, am I actually walking, or escaping into the idea of walking?",
+      "carry_question": "When I move through today's routine, am I actually present to what is happening, or performing the idea of paying attention?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "possibility",
+      "surrender_question": "What assumption about how change happens\u2014fast, easy, gradual, sudden, by my effort or by grace\u2014am I willing to hold lightly today?",
+      "daily_action": "Notice one ordinary encounter today where you listen without preparing your response. What do you actually hear that you would have missed if you were already thinking ahead?",
+      "evening_question": "What did I notice today about the difference between walking a path and trying to see the whole path at once?",
+      "selection_theme": "friendship"
     }
   ]
 }
