@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "morning": true,
   "history": [
     {
@@ -1571,6 +1571,26 @@
       "daily_action": "Notice one ordinary encounter today where you listen without preparing your response. What do you actually hear that you would have missed if you were already thinking ahead?",
       "evening_question": "What did I notice today about the difference between walking a path and trying to see the whole path at once?",
       "selection_theme": "friendship"
+    },
+    {
+      "date": "2026-12-19",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "tao:79",
+      "lead_title": "Chapter 79",
+      "companion": "montaigne:b3_of_repentance_p17",
+      "companion_title": "Of Repentance \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 17 \u00b7 sentence 1\u20133",
+      "echo": "epictetus:XLVI",
+      "echo_title": "Encheiridion XLVI \u00b7 excerpt",
+      "editorial_mode": "ai",
+      "daily_question": "When I hold back a demand or correction today, am I actually trusting something to unfold, or just afraid to name what I really want?",
+      "carry_question": "When someone resists or disagrees with me today, what am I actually afraid will happen if I let it be?",
+      "question_theme": "non_forcing",
+      "question_family": "change",
+      "question_style": "possibility",
+      "surrender_question": "Can I release the need to prove I was right, or that I have changed, long enough to notice what wants to happen next?",
+      "daily_action": "In one conversation today, name what you want clearly\u2014then stop. Do not add reasons, justifications, or pressure to comply. Notice what you feel in that silence.",
+      "evening_question": "Did my restraint come from trust in something, from fear, or from something else I could not name until I tried it?",
+      "selection_theme": "begin_again"
     }
   ]
 }
