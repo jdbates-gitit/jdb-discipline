@@ -1611,6 +1611,27 @@
       "daily_action": "When an urge to advise or correct arises today, pause and ask: Am I seeing this person, or imposing a solution? Then listen once more before speaking.",
       "evening_question": "What did I notice when I held back from correcting or advising someone today? What became visible in that restraint?",
       "selection_theme": "solitude"
+    },
+    {
+      "date": "2026-12-20",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 0,
+      "lead": "montaigne:b3_of_repentance_p20",
+      "lead_title": "Of Repentance \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 20 \u00b7 sentence 1",
+      "companion": "whitman:myself_6",
+      "companion_title": "Song of Myself \u00b7 section 6 \u00b7 excerpt, stanza 1\u20137",
+      "echo": "chuangtzu:31",
+      "echo_title": "The Old Fisherman \u00b7 excerpt",
+      "editorial_mode": "ai",
+      "daily_question": "When I give someone my honest thought today, am I actually protecting our friendship, or protecting myself from being wrong?",
+      "carry_question": "",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "possibility",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "In one conversation where I'm tempted to soften or qualify what I truly think, notice whether caution serves the other person or serves my comfort.",
+      "evening_question": "What did I actually protect today\u2014a person I spoke with honestly, or an image of myself as someone who speaks honestly?",
+      "selection_theme": "paradox"
     }
   ]
 }
