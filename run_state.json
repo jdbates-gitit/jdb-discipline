@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "morning": true,
   "history": [
     {
@@ -1591,6 +1591,26 @@
       "daily_action": "In one conversation today, name what you want clearly\u2014then stop. Do not add reasons, justifications, or pressure to comply. Notice what you feel in that silence.",
       "evening_question": "Did my restraint come from trust in something, from fear, or from something else I could not name until I tried it?",
       "selection_theme": "begin_again"
+    },
+    {
+      "date": "2026-12-20",
+      "selection_version": "seven-voices-theme-v1",
+      "lead": "chuangtzu:16",
+      "lead_title": "Exercise of Faculties \u00b7 excerpt",
+      "companion": "dhammapada:v176_178",
+      "companion_title": "The World \u00b7 verses 176\u2013178",
+      "echo": "whitman:rolling_earth_4",
+      "echo_title": "A Song of the Rolling Earth \u00b7 section 4 \u00b7 excerpt, stanza 1\u20132",
+      "editorial_mode": "ai",
+      "daily_question": "When I find myself certain I know what someone needs to learn or change, am I actually seeing them, or performing the very thing Chuang Tzu warns against?",
+      "carry_question": "When I notice someone struggling today, do I actually trust something in them, or just my own idea of help?",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "notice",
+      "surrender_question": "What if the person I want to correct doesn't need my correction at all, only my presence?",
+      "daily_action": "When an urge to advise or correct arises today, pause and ask: Am I seeing this person, or imposing a solution? Then listen once more before speaking.",
+      "evening_question": "What did I notice when I held back from correcting or advising someone today? What became visible in that restraint?",
+      "selection_theme": "solitude"
     }
   ]
 }
