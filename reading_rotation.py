@@ -1,13 +1,9 @@
-"""Theme hints and history balancing, not semantic claims about the authors.
-
-Plain word stems are deliberately soft retrieval hints. They never exclude a
-source or replace the editor's responsibility to read the actual passage.
-"""
+"""Equal source rotation and soft theme hints for picking passages."""
 import datetime
 import random
 import re
 
-SELECTION_VERSION = "seven-voices-theme-v1"
+SELECTION_VERSION = "seven-voices-equal-v2"
 ROLES = ("lead", "companion", "echo")
 THEME_HINTS = {
     "attention": "attention attend listen observ notice heed",
@@ -78,23 +74,18 @@ def daily_history(state, day):
             if entry.get("selection_version") == SELECTION_VERSION]
 
 
-def fair_source_pool(sources, state, day, role):
-    """Equal lead opportunity; balance total exposure for companion and Echo.
-
-    Fairness is checked before theme ranking, so easy lexical matches cannot
-    crowd another author out. There is no preferred author or calendar quota.
-    """
-    if not sources:
-        return []
+def rotation_position(state, day):
+    """Same-day refreshes reuse their slots and gaps do not consume slots."""
     entries = daily_history(state, day)
-    counts = {source["id"]: 0 for source in sources}
-    roles = ("lead",) if role == "lead" else ROLES
-    for entry in entries:
-        for counted_role in roles:
-            source_id = str(entry.get(counted_role, "")).partition(":")[0]
-            if source_id in counts:
-                counts[source_id] += 1
-    minimum = min(counts.values())
-    pool = [source for source in sources if counts[source["id"]] == minimum]
-    random.shuffle(pool)
-    return pool
+    if not entries:
+        return 0
+    latest = entries[-1]
+    return latest["rotation_position"] + (latest["date"] != day.isoformat())
+
+
+def rotating_sources(sources, state, day):
+    """Shuffle each cycle, then offset the roles so a voice appears once in each."""
+    cycle, offset = divmod(rotation_position(state, day), len(sources))
+    order = sorted(sources, key=lambda source: source["id"])
+    random.Random(f"{SELECTION_VERSION}:{cycle}").shuffle(order)
+    return order[offset:] + order[:offset]

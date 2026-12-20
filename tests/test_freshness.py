@@ -66,12 +66,14 @@ class FreshnessTests(unittest.TestCase):
         changes = (
             ('data-reading-role="echo"', 'data-reading-role="missing"'),
             ('data-selection-key="tao:1"', 'data-selection-key="tao:2"'),
-            ('<dt>Surrender</dt>', '<dt>Missing</dt>'),
+            ('<strong>Try today.</strong>', '<strong>Missing.</strong>'),
+            ('class="reading-summary"', 'class="missing-summary"'),
+            ('id="daily-question"', 'id="missing-question"'),
             ('<details class="return">', '<details class="missing">'),
             ('<details class="trail">', '<details class="missing">'),
             ('</body></html>', ''),
             (self.readings[0]["passage_text"], ''),
-            (self.editorial["carry_question"], ''),
+            (self.editorial["daily_action"], ''),
         )
         for original, replacement in changes:
             with self.subTest(original=original), self.assertRaises(ValueError):
@@ -189,7 +191,7 @@ class FreshnessTests(unittest.TestCase):
         code = '''import {inspectPage} from './scheduler/worker.mjs';
 let input=''; for await(const chunk of process.stdin) input+=chunk;
 const {page,date}=JSON.parse(input);
-if(!inspectPage(page,date) || inspectPage(page.replace('<dt>Act</dt>','<dt>Missing</dt>'),date)) process.exit(1);'''
+if(!inspectPage(page,date) || inspectPage(page.replace('<strong>Try today.</strong>','<strong>Missing.</strong>'),date)) process.exit(1);'''
         completed = subprocess.run(["node", "--input-type=module", "-e", code],
             input=json.dumps({"page": self.page, "date": DAY.isoformat()}), text=True,
             cwd=discipline.HERE, capture_output=True, timeout=15)

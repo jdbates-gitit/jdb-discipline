@@ -28,6 +28,8 @@ export function inspectPage(page, date) {
     const manifest = JSON.parse(scripts[0][1]);
     if (manifest.version !== 1 || manifest.date !== date || !["ai", "fixed"].includes(manifest.editorial_mode)) return null;
     if (manifest.editorial_mode === "fixed" && !page.includes('id="editorial-status"')) return null;
+    const morningLayout = manifest.layout === "morning-reading";
+    if (manifest.layout !== undefined && !morningLayout) return null;
     const roles = ["lead", "companion", "echo"];
     const selections = manifest.selections;
     if (!selections || Object.keys(selections).sort().join() !== [...roles].sort().join() || new Set(Object.values(selections)).size !== 3) return null;
@@ -36,18 +38,30 @@ export function inspectPage(page, date) {
       if (typeof key !== "string" || !/^[a-z_]+:[A-Za-z0-9_]+$/.test(key)) return null;
       const sections = [...page.matchAll(new RegExp(`<section\\b([^>]*data-reading-role="${role}"[^>]*)>(.*?)</section>`, "gs"))];
       if (sections.length !== 1 || !sections[0][1].includes(`data-selection-key="${key}"`)) return null;
-      if (!hasText(sections[0][2].match(/<div class="verse">(.*?)<\/div>/s)?.[1])) return null;
-      const notePattern = role === "echo" ? /<p class="echo-note">(.*?)<\/p>/s : /<div class="movement">.*?<p>(.*?)<\/p>/s;
-      if (!hasText(sections[0][2].match(notePattern)?.[1])) return null;
+      const versePattern = morningLayout ? /<blockquote class="verse">(.*?)<\/blockquote>/s : /<div class="verse">(.*?)<\/div>/s;
+      if (!hasText(sections[0][2].match(versePattern)?.[1])) return null;
+      if (morningLayout) {
+        if (role === "lead" &&
+            (!hasText(sections[0][2].match(/<p class="reading-summary"><strong>In brief[.]<\/strong>(.*?)<\/p>/s)?.[1]) ||
+             !hasText(sections[0][2].match(/<p class="reading-question" id="daily-question"><strong>Reflect[.]<\/strong>(.*?)<\/p>/s)?.[1]))) return null;
+      } else {
+        const notePattern = role === "echo" ? /<p class="echo-note">(.*?)<\/p>/s : /<div class="movement">.*?<p>(.*?)<\/p>/s;
+        if (!hasText(sections[0][2].match(notePattern)?.[1])) return null;
+      }
     }
     const carry = page.match(/<section class="carry"[^>]*>(.*?)<\/section>/s)?.[1];
-    for (const label of ["Notice", "Surrender", "Act"]) {
-      if (!hasText(carry?.match(new RegExp(`<dt>${label}</dt><dd>(.*?)</dd>`, "s"))?.[1])) return null;
+    if (morningLayout) {
+      if (new Set(Object.values(selections).map(key => key.split(":")[0])).size !== 3 ||
+          !hasText(carry?.match(/<p class="action"><strong>Try today[.]<\/strong>(.*?)<\/p>/s)?.[1])) return null;
+    } else {
+      for (const label of ["Notice", "Surrender", "Act"]) {
+        if (!hasText(carry?.match(new RegExp(`<dt>${label}</dt><dd>(.*?)</dd>`, "s"))?.[1])) return null;
+      }
+      if (!hasText(page.match(/<h2 id="daily-question">(.*?)<\/h2>/s)?.[1])) return null;
     }
     const evening = page.match(/<details class="return">(.*?)<\/details>/s)?.[1];
     if (!evening?.includes(`data-note-date="${date}"`) || !hasText(evening.match(/<p class="night-question">(.*?)<\/p>/s)?.[1])) return null;
-    if (!hasText(page.match(/<h2 id="daily-question">(.*?)<\/h2>/s)?.[1]) ||
-        !hasText(page.match(/<section class="confluence"[^>]*>.*?<p>(.*?)<\/p>/s)?.[1]) ||
+    if (!hasText(page.match(/<section class="confluence"[^>]*>.*?<p>(.*?)<\/p>/s)?.[1]) ||
         !hasText(page.match(/<details class="trail">(.*?)<\/details>/s)?.[1]) ||
         !page.includes(`data-discipline-date="${date}"`) || !page.includes("</body></html>")) return null;
     const trail = page.match(/<details class="trail">(.*?)<\/details>\s*<footer>/s)?.[1];

@@ -62,7 +62,7 @@ class DisciplineGeneratorTests(unittest.TestCase):
             for reading in (lead, companion, *candidates):
                 self.assertNotIn(reading["source"]["id"], {"psalms", "brother_lawrence"})
             self.assertTrue(all(c["source"]["id"] not in {lead["source"]["id"], companion["source"]["id"]} for c in candidates))
-            state["history"].append(discipline.history_entry(lead, companion, candidates[0], day=day))
+            state["history"].append(discipline.history_entry(lead, companion, candidates[0], day=day, state=state))
         for source in discipline.READING_SOURCES:
             self.assertEqual(leads.count(source["id"]), 8)
         self.assertEqual(set(companions), {source["id"] for source in discipline.READING_SOURCES})
@@ -91,8 +91,9 @@ class DisciplineGeneratorTests(unittest.TestCase):
         }
         result = {
             "daily_question": "What becomes possible when I meet this moment with trust?",
-            "lead_lens": "A grounded lens.",
-            "companion_note": "A distinct companion note.",
+            "lead_lens": "The passage asks us to notice how we judge. It brings that habit into view.",
+            "daily_action": "I will notice one quick judgment and take a breath.",
+            "evening_question": "What did I notice after waiting a moment?",
             "echo_key": "heraclitus:10",
             "echo_note": "A useful echo.",
             "confluence": "A confluence that preserves difference.",
@@ -101,22 +102,26 @@ class DisciplineGeneratorTests(unittest.TestCase):
         validated, selected = discipline.validate_editorial(result, [echo])
         self.assertEqual(validated, result)
         self.assertEqual(selected, echo)
-        self.assertEqual(validated["surrender_question"], discipline.PRACTICE_DEFAULTS["surrender_question"])
 
-    def test_malformed_new_practice_prompts_use_defaults_without_losing_reading(self):
-        result = {
-            "daily_question": "What honest step can I take into this unfolding day?",
-            "lead_lens": "A grounded lens.", "companion_note": "A companion note.",
-            "echo_key": "heraclitus:10", "echo_note": "An echo note.",
-            "confluence": "A confluence.",
-            "carry_question": "What is the next honest and loving action available to me?",
-            "surrender_question": None, "daily_action": "word " * 70,
-            "evening_question": "This is not a question even with enough words",
-        }
+    def test_incomplete_editorial_sequence_is_rejected_as_a_unit(self):
         echo = {"selection_key": "heraclitus:10"}
-        validated, _ = discipline.validate_editorial(result, [echo])
-        for key, fallback in discipline.PRACTICE_DEFAULTS.items():
-            self.assertEqual(validated[key], fallback)
+        valid = {
+            "daily_question": "What honest step can I take into this unfolding day?",
+            "lead_lens": "The passage asks us to notice how we judge. It brings that habit into view.",
+            "echo_key": echo["selection_key"],
+            "confluence": "A confluence.",
+            "daily_action": "I will notice one quick judgment and take a breath.",
+            "evening_question": "What did I notice after waiting a moment?",
+        }
+        for field, value in (
+            ("lead_lens", "A summary without two sentences."),
+            ("daily_question", "What do I see? What else am I missing?"),
+            ("daily_action", None),
+            ("daily_action", "word " * 70),
+            ("evening_question", "This is not a question even with enough words"),
+        ):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                discipline.validate_editorial({**valid, field: value}, [echo])
 
     def test_seven_day_trail_deduplicates_reruns_and_omits_future_and_old_dates(self):
         day = datetime.date(2026, 10, 3)
@@ -159,23 +164,26 @@ class DisciplineGeneratorTests(unittest.TestCase):
             "carry_question": "What loving action is available in the next moment?",
         }
         rendered = discipline.build_html(reading, reading, reading, editorial)
-        self.assertIn("Tao has no reserved share", rendered)
-        self.assertIn("all seven voices can lead", rendered)
+        self.assertIn("about 14.3%", rendered)
+        self.assertIn("All seven voices can lead", rendered)
         self.assertIn("Montaigne", rendered)
         self.assertNotIn("Psalms is the companion every other day", rendered)
         self.assertIn("Dhammapada", rendered)
         self.assertIn("Walt Whitman", rendered)
-        self.assertIn("40 lenses", rendered)
+        self.assertIn("40 possible lenses", rendered)
         self.assertIn("conditionally licensed", rendered)
         self.assertIn("©1985 Buddhist Publication Society", rendered)
         self.assertIn("Anthropic Claude Haiku 4.5", rendered)
-        self.assertIn("AI does not write, paraphrase, or alter the source readings", rendered)
+        self.assertIn("The original readings come from the credited editions.", rendered)
         self.assertIn("Into the Day", rendered)
         self.assertIn("Return Tonight", rendered)
         self.assertIn("Seven-Day Trail", rendered)
         self.assertIn("Surrender", rendered)
+        for label in ("In brief.", "Reflect.", "Try today.", "Read deeper", "About the readings"):
+            self.assertIn(label, rendered)
+        self.assertEqual(rendered.count('class="card-link"'), 3)
         self.assertIn('src="practice.js"', rendered)
-        self.assertIn("they never enter the generator or AI", rendered)
+        self.assertIn("Return Tonight saves notes only in this browser.", rendered)
 
         class IdParser(HTMLParser):
             def __init__(self):

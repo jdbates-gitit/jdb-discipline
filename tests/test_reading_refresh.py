@@ -97,7 +97,7 @@ class ReadingRefreshTests(unittest.TestCase):
             echo = discipline.pick_echo_candidates(lead, companion, state, day)[0]
             leads.append(lead["source"]["id"])
             companions.append(companion["source"]["id"])
-            state["history"].append(discipline.history_entry(lead, companion, echo, day=day))
+            state["history"].append(discipline.history_entry(lead, companion, echo, day=day, state=state))
         for source in discipline.READING_SOURCES:
             self.assertEqual(leads.count(source["id"]), 10)
         self.assertEqual(set(companions), {s["id"] for s in discipline.READING_SOURCES})
@@ -148,7 +148,7 @@ class ReadingRefreshTests(unittest.TestCase):
             return_value=types.SimpleNamespace(content=[types.SimpleNamespace(text=json.dumps(editorial))]))))
         discipline.create_editorial(client, lead, companion, candidates, plan)
         prompt = client.messages.create.call_args.kwargs["messages"][0]["content"]
-        for required in ("READINGS FIRST", "open_reading", "independent invitations", "not the theme of the whole day", "Do not invent a common teaching"):
+        for required in ("READINGS FIRST", "open_reading", "independent invitations", "same specific detail in the lead", "Do not invent a common teaching"):
             self.assertIn(required, prompt)
 
     def test_exhausted_authored_question_bank_does_not_fail_fresh_readings(self):

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Build the Daily Discipline morning reading.
 
-A varied theme guides the reading search. Seven voices share the lead, with
-history balancing exposure and no demand that the authors agree.
+Seven voices rotate equally. A varied theme guides passage choice within each voice.
 """
 
 import datetime
@@ -23,7 +22,7 @@ from freshness import manifest_script, validate_page
 from question_foundation import (
     FAMILIES, THEMES, THEMES_BY_ID, OPEN_THEME, question_plan, fallback_practice,
 )
-from reading_rotation import SELECTION_VERSION, fair_source_pool, theme_score
+from reading_rotation import SELECTION_VERSION, rotating_sources, rotation_position, theme_score
 
 
 HERE = Path(__file__).resolve().parent
@@ -33,6 +32,7 @@ API_KEY = os.environ.get("ANTHROPIC_API_KEY")
 MODEL = "claude-haiku-4-5-20251001"
 MODEL_LABEL = "Claude Haiku 4.5"
 TIMEZONE = ZoneInfo("America/Chicago")
+LEAD_TARGET_CHARS = 520
 EXCERPT_TARGET_CHARS = 1100
 ECHO_TARGET_CHARS = 520
 FRESHNESS_DAYS = 56
@@ -46,7 +46,6 @@ READING_SOURCES = [
         "label": "Tao Te Ching", "sublabel": "non-forcing, naturalness, and returning",
         "attribution": "James Legge translation · 1891 · public domain",
         "title_prefix": "Chapter", "lead": True, "companion": True, "echo": True,
-        "lead_chars": 5000,
         "voice": "Preserve non-forcing, humility, naturalness, paradox, and returning. Do not turn the Tao into passivity or generic calm.",
     },
     {
@@ -298,45 +297,31 @@ def pick_passage(source, state, excerpt_target=None, day=None, theme=None):
 
 def pick_lead(state, day=None, theme=None):
     day = day or datetime.datetime.now(TIMEZONE).date()
-    sources = [s for s in READING_SOURCES if s["lead"] and s["file"].exists()]
-    return pick_balanced_reading(sources, state, day, "lead", theme)
-
-
-def pick_balanced_reading(sources, state, day, role, theme):
-    candidates = []
-    for source in fair_source_pool(sources, state, day, role):
-        target = source.get("lead_chars") if role == "lead" else EXCERPT_TARGET_CHARS
-        reading = pick_passage(source, state, target, day, theme)
-        if reading:
-            candidates.append((theme_score(reading["passage_text"], theme), reading))
-    if candidates:
-        highest = max(score for score, _ in candidates)
-        return random.choice([reading for score, reading in candidates if score == highest])
+    source = rotating_sources(READING_SOURCES, state, day)[0]
+    return pick_passage(source, state, LEAD_TARGET_CHARS, day, theme)
 
 
 def pick_companion(lead, state, day=None, theme=None):
     day = day or datetime.datetime.now(TIMEZONE).date()
-    sources = [
-        s for s in READING_SOURCES
-        if s["companion"] and s["id"] != lead["source"]["id"] and s["file"].exists()
-    ]
-    return pick_balanced_reading(sources, state, day, "companion", theme)
+    order = rotating_sources(READING_SOURCES, state, day)
+    start = next(index for index, source in enumerate(order) if source["id"] == lead["source"]["id"])
+    source = order[(start + 2) % len(order)]
+    return pick_passage(source, state, EXCERPT_TARGET_CHARS, day, theme)
 
 
 def pick_echo_candidates(lead, companion, state, day=None, theme=None):
     day = day or datetime.datetime.now(TIMEZONE).date()
-    excluded = {lead["source"]["id"], companion["source"]["id"]}
-    candidates = []
-    sources = [s for s in READING_SOURCES if s["id"] not in excluded and s["echo"] and s["file"].exists()]
-    for source in fair_source_pool(sources, state, day, "echo"):
-        passages, passage_ids = available_passage_ids(source, state, day)
-        # Equal candidate allowance: the larger libraries get no extra votes.
-        count = min(4, len(passage_ids))
-        for passage_id in random.sample(passage_ids, count):
-            candidates.append(passage_from_entry(
-                source, passage_id, passages[passage_id], ECHO_TARGET_CHARS
-            ))
-    return candidates
+    order = rotating_sources(READING_SOURCES, state, day)
+    start = next(index for index, source in enumerate(order) if source["id"] == lead["source"]["id"])
+    # The alternate offset supports previews built with a handpicked companion.
+    source = next(order[(start + offset) % len(order)] for offset in (4, 5)
+                  if order[(start + offset) % len(order)]["id"] != companion["source"]["id"])
+    passages, passage_ids = available_passage_ids(source, state, day)
+    candidates = [
+        passage_from_entry(source, passage_id, passages[passage_id], ECHO_TARGET_CHARS)
+        for passage_id in random.sample(passage_ids, min(6, len(passage_ids)))
+    ]
+    return sorted(candidates, key=lambda reading: theme_score(reading["passage_text"], theme), reverse=True)[:4]
 
 
 def resolve_echo_candidate(candidates, echo_key):
@@ -364,8 +349,8 @@ def resolve_echo_candidate(candidates, echo_key):
 
 def validate_editorial(result, echo_candidates, plan=None):
     required = {
-        "daily_question", "lead_lens", "companion_note", "echo_key",
-        "echo_note", "confluence", "carry_question",
+        "daily_question", "lead_lens", "echo_key", "confluence",
+        "daily_action", "evening_question",
     }
     missing = required.difference(result)
     if missing:
@@ -373,7 +358,7 @@ def validate_editorial(result, echo_candidates, plan=None):
     for key in required:
         if not isinstance(result[key], str) or not result[key].strip():
             raise ValueError(f"Editorial field {key!r} is empty or not text.")
-    for key in ("daily_question", "carry_question"):
+    for key in ("daily_question", "evening_question"):
         words = result[key].split()
         if not result[key].strip().endswith("?") or not 6 <= len(words) <= 40:
             raise ValueError(f"Editorial field {key!r} must be a focused 6-40 word question.")
@@ -388,19 +373,17 @@ def validate_editorial(result, echo_candidates, plan=None):
         normalize = lambda question: " ".join(re.findall(r"\w+", question.casefold()))
         if normalize(result["daily_question"]) in {normalize(question) for question in plan["recent_questions"]}:
             raise ValueError("Opening question repeats a recent question.")
-    # These new short prompts must not invalidate an otherwise complete reading.
-    # Fixed editorial defaults keep the practice usable if a field is omitted,
-    # malformed, or too long; the existing reading validation stays strict.
-    for key, fallback in PRACTICE_DEFAULTS.items():
-        value = result.get(key)
-        valid = isinstance(value, str) and 6 <= len(value.split()) <= 40
-        if key.endswith("question"):
-            valid = valid and value.strip().endswith("?")
-        if not valid:
-            result[key] = fallback
-            log(f"Using fixed editorial default for {key}.")
-        else:
-            result[key] = value.strip()
+    summary = result["lead_lens"].strip()
+    if not summary.endswith(".") or summary.count(".") != 2 or not 8 <= len(summary.split()) <= 55:
+        raise ValueError("The lead summary must have two short sentences.")
+    if result["daily_question"].count("?") != 1:
+        raise ValueError("Reflect must contain one question.")
+    if "?" in result["daily_action"] or not 6 <= len(result["daily_action"].split()) <= 42:
+        raise ValueError("Try today must be one short practice.")
+    if len(result["confluence"].split()) > 85:
+        raise ValueError("Confluence must fit in a short paragraph.")
+    for key in required:
+        result[key] = result[key].strip()
     return result, resolve_echo_candidate(echo_candidates, result["echo_key"])
 
 
@@ -410,7 +393,7 @@ def create_editorial(client, lead, companion, echo_candidates, plan=None):
     recent_questions = "\n".join(plan["recent_questions"]) or "No earlier opening questions available."
     day_theme = plan.get("day_theme")
     theme_guidance = (f"THEME-GUIDED, TEXT-LED. Today's starting theme is {day_theme['label']}: {day_theme['summary']}. "
-        "History balanced all seven voices before soft theme hints guided the passage search. This is a starting invitation, not a claim of agreement. "
+        "The seven voices have equal shares in each role. Theme hints guide passage choice within each assigned voice. Treat the starting theme as an invitation. "
         "Read the actual excerpts; depart from the proposed theme if unsupported. Keep the readings fixed and use another offered lens or open_reading."
         if day_theme else "READINGS FIRST, QUESTION SECOND. Keep the sourced readings fixed; let an offered lens illuminate them without forcing agreement.")
     candidates = "\n\n---\n\n".join(
@@ -429,7 +412,7 @@ RANDOMIZED EDITORIAL LENSES (five different families, with recent lenses deprior
 {lens_menu}
 open_reading — Reading-led discovery: If none of these genuinely fits, follow an unexpected thread actually in the passages, even when the voices do not share a theme.
 
-Choose ONE lens supported by a specific passage. It may illuminate one voice while another challenges it or remains independent. Do not invent a common teaching. The foundation is an open map, not all possible meanings. Surrender is only one possible lens; never convert every question into releasing control, overcoming fear, or fixing myself. Questions about pleasure, friendship, wonder, grief, justice, work, nature, and ordinary participation are equally welcome when grounded in the text.
+Choose ONE lens supported by a specific detail in today's lead. The companion and Echo may challenge that detail or remain independent. Do not invent a common teaching. The foundation is an open map, not all possible meanings. Surrender is only one possible lens; never convert every question into releasing control, overcoming fear, or fixing myself. Questions about pleasure, friendship, wonder, grief, justice, work, nature, and ordinary participation are equally welcome when grounded in the text.
 Today's randomized question approach: {plan['style']}
 Avoid repeating or cosmetically rephrasing these recent opening questions:
 {recent_questions}
@@ -446,33 +429,29 @@ TODAY'S FULL COMPANION — {companion['source']['label']} ({companion['passage_t
 [END COMPANION READING]
 Voice integrity: {companion['source']['voice']}
 
-Choose one SHORT echo from these exact candidates. Choose genuine resonance or productive tension with both readings. The third voice must add something distinct, not decorative agreement.
+The Echo author is already set by the equal rotation. Choose one exact SHORT excerpt by that author for genuine resonance, productive tension, or a perspective of its own.
 
 Echo voice integrity:
 {echo_voices}
 
 {candidates}
 
+Write the morning as one movement through the same specific detail in the lead. First, explain what that detail is doing in the passage. Then turn it into one first-person question I can sit with. Finally, give me a small way to live that exact question today and something concrete to notice while I try it. Imagine a reader who never opens the Companion or Echo. The morning must feel complete on its own. Keep the names, images, and claims faithful to the actual excerpt. Avoid generic advice or switching themes between the summary, question, and practice.
+
 Return ONLY a JSON object, without markdown fences, using exactly these keys:
 {{
-  "question_theme": "The exact id of the chosen offered lens, or open_reading. Choose by genuine textual fit, not a need to make every author agree.",
-  "daily_question": "One fresh, searching first-person question, 12-28 words, grounded in a specific moment or claim in today's readings. Use the chosen lens and question approach as invitations, not a script. Let it invite curiosity, a concrete experiment, ethical challenge, joy, or honest uncertainty. No sermon, slogan, shame, diagnosis, universal spiritual equation, or stock surrender question.",
-  "lead_lens": "One 80-110 word paragraph opening the lead in plain language and bringing it into contemporary lived experience without replacing the source.",
-  "companion_note": "One 45-75 word paragraph explaining what the companion adds, corrects, or challenges on its own terms.",
-  "echo_key": "The exact source:passage KEY of the strongest echo candidate.",
-  "echo_note": "One or two concise sentences naming why this exact echo belongs and what tension or resonance it introduces.",
-  "confluence": "One 80-120 word paragraph describing the actual relationship: resonance, productive contradiction, or independent invitations. If the voices do not meet, say so plainly; two or three distinct questions may be more honest than a synthesis. Never make Tao, Buddhist liberation, Stoic agency, Whitman's self, and God synonyms.",
-  "carry_question": "NOTICE: A distinct first-person question, 10-24 words, helping me notice today's selected thread in an ordinary encounter. It need not search for fear or personal faults.",
-  "surrender_question": "SURRENDER: One first-person question, 10-24 words, about an assumption, role, demand, or habit I might set aside to explore today's question honestly. This is one practice step, not the theme of the whole day. Personal trust in God is welcome where apt, never attributed to a source that does not teach it.",
-  "daily_action": "ACT: One concrete, modest first-person experiment or commitment, 12-28 words, connected to this day's actual question. No mandatory pause-pray-release formula.",
-  "evening_question": "One first-person question, 12-28 words, returning to what I noticed, tried, enjoyed, questioned, or learned in today's particular practice. Allow unresolved disagreement. No daily demand to report how I loosened my grip."
+  "question_theme": "The exact id of the chosen offered lens, or open_reading if the lead suggests a better direction.",
+  "lead_lens": "In brief. Exactly two short sentences in plain language, together 16–50 words. Name a specific detail in the lead and say what the passage does with it. Omit the label. End each sentence with a period, and avoid abbreviations with periods.",
+  "daily_question": "Reflect. A single first-person question, 8–27 words. Stay with the same concrete image, tension, or observation in the summary. Give me something to sit with. Omit the label.",
+  "daily_action": "Try today. One first-person practice in 10–34 words. In an ordinary moment today, let me try or notice a concrete response to this exact question. Omit the label. It can be contemplative or outward, depending on the passage.",
+  "echo_key": "The exact source:passage KEY of the Echo candidate.",
+  "confluence": "A short paragraph, 30–70 words. Describe where the three readings meet, differ, or offer independent invitations. Let each author retain their own commitments.",
+  "evening_question": "One short first-person question returning to what the reader tried or noticed in today's practice."
 }}
 
-Surrender must not mean giving up, avoiding responsibility, accepting harm, dropping boundaries, or neglecting sobriety. Do not promise that prayer removes fear or guarantees an outcome. Do not force any theme into every field or treat suffering as evidence of personal moral failure.
-
-The question should open a door, not become another problem to solve before breakfast. Write with warmth, spiritual seriousness, and economy. Share, do not preach. Use plain text only; no Markdown emphasis inside JSON strings."""
+Keep enough stillness in the writing for the reader to think for themselves. Write warmly, simply, and without preaching. Use plain text inside JSON strings."""
     message = client.messages.create(
-        model=MODEL, max_tokens=1800,
+        model=MODEL, max_tokens=1100,
         messages=[{"role": "user", "content": prompt}],
     )
     text = "".join(b.text for b in message.content if hasattr(b, "text")).strip()
@@ -499,14 +478,15 @@ def fixed_editorial(lead, companion, echo_candidates, day, plan=None):
     result = {
         "daily_question": theme["question"],
         "question_theme": theme["id"],
-        "lead_lens": "Fixed reading prompt: What word, image, or challenge in this reading stays with me? I can return to the author's words before deciding what they mean for my day.",
-        "companion_note": "Fixed reading prompt: What does this voice ask me to notice that the lead did not? I can let the difference remain rather than making the readings agree.",
+        "lead_lens": f"Today’s lead is from {lead['source']['label']}. Read slowly and keep one line in mind as you consider the question below.",
         "echo_key": echo["selection_key"],
-        "echo_note": "Fixed reading prompt: soft word hints guided this fresh Echo without AI interpretation. What does it open or challenge for me?",
-        "confluence": f"Fixed reflection prompt, not AI analysis: Today's voices are {lead['source']['label']}, {companion['source']['label']}, and {echo['source']['label']}. Where do I hear a genuine connection, and where do their beliefs or demands differ? I do not need to settle the difference before carrying one honest question into the day.",
-        "carry_question": "What detail in an ordinary encounter today might help me explore this question rather than simply answer it?",
+        "confluence": f"Today’s voices are {lead['source']['label']}, {companion['source']['label']}, and {echo['source']['label']}. Read them side by side and consider where they meet or what each asks of you on its own.",
         **fallback_practice(theme),
     }
+    result["daily_action"] = (
+        "I’ll carry the line and this question into one ordinary moment today. "
+        "I’ll pause and notice what the words help me see."
+    )
     return validate_editorial(result, echo_candidates, plan)
 
 
@@ -550,33 +530,28 @@ def reading_attribution(reading):
     return f'<div class="source-note">{esc(reading["source"]["attribution"])}{reference}</div>'
 
 
-def build_reading_html(reading, number, role, note_label, note):
+def build_reading_html(reading, role, label, editorial=None):
     source = reading["source"]
+    reflection = ""
+    if editorial is not None:
+        reflection = f"""
+    <div class="reading-thought">
+      <p class="reading-summary"><strong>In brief.</strong> {esc(editorial['lead_lens'])}</p>
+      <p class="reading-question" id="daily-question"><strong>Reflect.</strong> {esc(editorial['daily_question'])}</p>
+    </div>"""
     return f"""
-  <section class="reading" aria-labelledby="reading-{number}" data-reading-role="{'lead' if number == '02' else 'companion'}" data-selection-key="{esc(reading['selection_key'])}">
-    <div class="eyebrow">{number} · {esc(role)} · {esc(source['label'])}</div>
-    <h2 id="reading-{number}">{esc(reading['passage_title'])}</h2>
+  <section class="reading {role}-reading" aria-labelledby="reading-{role}" data-reading-role="{role}" data-selection-key="{esc(reading['selection_key'])}">
+    <div class="eyebrow">{esc(label)} · {esc(source['label'])}</div>
+    <h2 id="reading-{role}">{esc(reading['passage_title'])}</h2>
     {reading_attribution(reading)}
-    <div class="verse">{reading_paragraphs(reading)}</div>
-    <div class="movement"><h3>{esc(note_label)}</h3><p>{esc(note)}</p></div>
+    <blockquote class="verse">{reading_paragraphs(reading)}</blockquote>{reflection}
   </section>"""
 
 
-def build_echo_html(echo, editorial):
-    source = echo["source"]
-    return f"""
-  <section class="echo" aria-labelledby="echo-heading" data-reading-role="echo" data-selection-key="{esc(echo['selection_key'])}">
-    <div class="eyebrow">04 · The Echo · {esc(source['label'])}</div>
-    <h2 id="echo-heading">{esc(echo['passage_title'])}</h2>
-    {reading_attribution(echo)}
-    <div class="verse">{reading_paragraphs(echo)}</div>
-    <p class="echo-note">{esc(editorial['echo_note'])}</p>
-  </section>"""
-
-
-def history_entry(lead, companion, echo, editorial=None, day=None, mode="ai"):
+def history_entry(lead, companion, echo, editorial=None, day=None, mode="ai", state=None):
     day = day or datetime.datetime.now(TIMEZONE).date()
-    entry = {"date": day.isoformat(), "selection_version": SELECTION_VERSION}
+    entry = {"date": day.isoformat(), "selection_version": SELECTION_VERSION,
+             "rotation_position": rotation_position(state or {}, day)}
     for role, reading in (("lead", lead), ("companion", companion), ("echo", echo)):
         entry[role] = reading["selection_key"]
         entry[f"{role}_title"] = reading["passage_title"] + (f" · {reading['passage_reference']}" if reading.get("passage_reference") else "")
@@ -634,7 +609,10 @@ def build_trail_html(entries, day):
             content += '<p class="note-privacy">Fixed reflection prompts on this date; not AI analysis.</p>'
         if entry.get("daily_question"):
             content += f'<p class="trail-question">{esc(entry["daily_question"])}</p>'
-            content += build_practice_html(entry, compact=True)
+            if entry.get("selection_version") == SELECTION_VERSION:
+                content += f'<p class="action"><strong>Try today.</strong> {esc(entry["daily_action"])}</p>'
+            else:
+                content += build_archived_practice(entry)
             if entry.get("evening_question"):
                 content += build_evening_html(date, entry["evening_question"], date)
         else:
@@ -643,14 +621,13 @@ def build_trail_html(entries, day):
     return '<ul class="trail-list">' + "".join(rendered) + '</ul>'
 
 
-def build_practice_html(editorial, compact=False):
+def build_archived_practice(entry):
     steps = "".join(
-        f'<div><dt>{label}</dt><dd>{esc(editorial.get(key, PRACTICE_DEFAULTS.get(key, "")))}</dd></div>'
+        f'<div><dt>{label}</dt><dd>{esc(entry[key])}</dd></div>'
         for label, key in (("Notice", "carry_question"), ("Surrender", "surrender_question"), ("Act", "daily_action"))
+        if entry.get(key)
     )
-    if compact:
-        return f'<dl class="practice-steps compact">{steps}</dl>'
-    return f'<section class="carry" aria-labelledby="practice-heading"><h3 id="practice-heading">Into the Day</h3><dl class="practice-steps">{steps}</dl></section>'
+    return f'<dl class="practice-steps compact">{steps}</dl>' if steps else ""
 
 
 def build_foundation_html():
@@ -665,22 +642,15 @@ def build_foundation_html():
 def build_html(lead, companion, echo, editorial, state=None, day=None, mode="ai"):
     day = day or datetime.datetime.now(TIMEZONE).date()
     date_string = f"{day:%A, %B} {day.day}, {day:%Y}"
-    lead_html = build_reading_html(
-        lead, "02", "Today's lead", "A lens for today", editorial["lead_lens"]
-    )
-    companion_html = build_reading_html(
-        companion, "03", "The companion", "What this voice adds",
-        editorial["companion_note"],
-    )
-    echo_html = build_echo_html(echo, editorial)
-    practice_html = build_practice_html(editorial)
+    lead_html = build_reading_html(lead, "lead", "Today's reading", editorial)
+    companion_html = build_reading_html(companion, "companion", "Companion")
+    echo_html = build_reading_html(echo, "echo", "Echo")
     evening_html = build_evening_html(day.isoformat(), editorial.get("evening_question", PRACTICE_DEFAULTS["evening_question"]))
-    entries = list((state or {}).get("history", [])) + [history_entry(lead, companion, echo, editorial, day, mode)]
+    entries = list((state or {}).get("history", [])) + [history_entry(lead, companion, echo, editorial, day, mode, state)]
     trail_html = build_trail_html(entries, day)
     site_navigation = (HERE / "jdb-site-navigation.html").read_text(encoding="utf-8")
     manifest = manifest_script((lead, companion, echo), day, mode)
     fallback_notice = '<p class="note-privacy" id="editorial-status">Fresh readings · fixed reflection prompts today. AI editorial was unavailable. Soft theme hints guided the source search; these prompts are not AI interpretation.</p>' if mode == "fixed" else ""
-    theme = THEMES_BY_ID.get(editorial.get("question_theme"), OPEN_THEME)
     foundation_html = build_foundation_html()
     provenance = json.loads((HERE / "sources" / "reading_provenance.json").read_text(encoding="utf-8"))
     dhamma_license = esc(provenance["dhammapada"]["license"])
@@ -695,47 +665,82 @@ def build_html(lead, companion, echo, editorial, state=None, day=None, mode="ai"
 *{{box-sizing:border-box;margin:0;padding:0}}:root{{--paper:#100E17;--paper2:#171421;--line:#332C3D;--ink:#F0EDE8;--dim:#B8B1C3;--faint:#81798E;--brass:#C4956A;--bright:#E0B47F;--display:"Fraunces",Georgia,serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"JetBrains Mono",monospace}}
 body{{background:radial-gradient(circle at 84% 8%,rgba(196,149,106,.09),transparent 30rem),radial-gradient(circle at 10% 58%,rgba(122,158,138,.07),transparent 34rem),var(--paper);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:60px}}a{{color:inherit;text-decoration:none}}.wrap{{max-width:820px;margin:auto;padding:0 28px}}
 .topnav{{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}}.home{{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}}.home span{{color:var(--brass);font-weight:600}}.here{{font-family:var(--display);font-style:italic;font-size:14px;color:var(--dim)}}
-.top{{padding:56px 0 28px;border-bottom:1px solid var(--line);margin-bottom:34px}}.kicker,.eyebrow,.movement h3,.question-card .label{{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}}.kicker{{margin-bottom:14px}}.top h1{{font-family:var(--display);font-weight:330;font-size:clamp(38px,6vw,58px);letter-spacing:-.03em;line-height:1.02}}.date{{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--dim);margin-top:14px;text-transform:uppercase}}
-.open-grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:54px}}.card-link{{border:1px solid var(--line);padding:16px;transition:.2s;background:rgba(255,255,255,.025);min-height:92px}}.card-link:hover{{border-color:var(--brass);background:var(--paper2);transform:translateY(-1px)}}.card-link .label{{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}}.card-link h2{{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.2}}.go{{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:8px}}
-.question-card{{margin-bottom:72px;padding:34px 36px 36px;border-block:1px solid rgba(196,149,106,.45);background:linear-gradient(105deg,rgba(196,149,106,.08),transparent 65%)}}.question-card .label{{margin-bottom:13px}}.question-card h2{{font-family:var(--display);font-weight:350;font-size:clamp(31px,5vw,48px);letter-spacing:-.02em;line-height:1.18}}
-.reading{{margin-top:72px;padding-top:58px;border-top:1px solid var(--line)}}.eyebrow{{margin-bottom:10px}}.reading h2,.echo h2{{font-family:var(--display);font-weight:350;font-size:clamp(28px,4vw,42px);line-height:1.15;margin-bottom:8px}}.source-note{{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:24px}}.verse{{border-left:2px solid var(--brass);padding:4px 0 4px 26px;margin-bottom:30px}}.verse p{{font-family:var(--display);font-weight:300;font-size:19px;line-height:1.72;margin-bottom:1rem}}.verse p:last-child{{margin-bottom:0}}.movement{{padding:25px 27px;background:var(--paper2);border:1px solid var(--line)}}.movement h3{{margin-bottom:11px}}.movement p{{font-size:16.5px;line-height:1.72}}
-.echo{{margin-top:72px;padding:34px;border:1px solid rgba(196,149,106,.38);background:linear-gradient(135deg,rgba(196,149,106,.07),rgba(255,255,255,.02))}}.echo .verse{{margin-bottom:20px}}.echo .verse p{{font-size:21px}}.echo-note{{font-size:15.5px;line-height:1.7;color:var(--dim)}}.confluence{{margin-top:72px;padding-top:58px;border-top:1px solid var(--brass)}}.confluence h2{{font-family:var(--display);font-weight:350;font-size:clamp(34px,5vw,48px);line-height:1.1;margin-bottom:22px}}.confluence>p{{font-size:17px;line-height:1.75}}.carry{{margin-top:28px;padding:28px;background:var(--paper2);border:1px solid rgba(196,149,106,.35)}}.carry .label{{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}}.carry p:last-child{{font-family:var(--display);font-style:italic;font-size:21px;line-height:1.55}}
-.carry h3{{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);margin-bottom:22px}}.practice-steps{{display:grid;gap:20px}}.practice-steps>div{{display:grid;grid-template-columns:100px 1fr;gap:16px}}.practice-steps dt{{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--bright);padding-top:6px}}.practice-steps dd{{font-family:var(--display);font-size:21px;line-height:1.5;overflow-wrap:anywhere}}.practice-steps.compact{{margin:20px 0}}.practice-steps.compact dd{{font-size:18px}}
+.top{{padding:34px 0 23px;border-bottom:1px solid var(--line)}}.eyebrow{{margin-bottom:6px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}}.top h1{{font-family:var(--display);font-weight:330;font-size:clamp(2.1rem,6.5vw,3.25rem);letter-spacing:-.03em;line-height:1.02}}.date{{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--dim);margin-top:14px;text-transform:uppercase}}
+.open-grid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}}.card-link{{border:1px solid var(--line);padding:16px;transition:.2s;background:var(--paper2);min-height:92px}}.card-link:hover{{border-color:var(--brass);background:#211b2a;transform:translateY(-1px)}}.card-link .label{{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}}.card-link h2{{font-family:var(--display);font-weight:400;font-size:17px;line-height:1.2}}.go{{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:8px}}
+.reading h2,.confluence h2{{font:380 clamp(1.38rem,4.2vw,1.78rem)/1.22 var(--display);margin:7px 0 4px;text-wrap:balance}}
+.source-note{{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--dim);margin-bottom:15px;overflow-wrap:anywhere}}
+.source-note a,.about-copy a{{color:var(--bright);text-decoration:underline;text-underline-offset:3px}}
+.verse{{border-left:1px solid var(--brass);padding-left:18px}}
+.verse p{{font:400 clamp(1.04rem,2.9vw,1.23rem)/1.6 var(--display);margin-bottom:.65rem}}
+.verse p:last-child{{margin-bottom:0}}
+.lead-reading{{padding:25px 0 20px}}
+.reading-thought{{margin-top:12px}}
+.reading-question{{margin-top:7px}}
+.reading-thought p,.action{{color:var(--dim);font-size:1rem;line-height:1.5}}
+.reading-thought strong,.action strong{{color:var(--bright);font-weight:600}}
+.carry{{padding:17px 22px;background:var(--paper2);border:1px solid var(--line);border-left:2px solid var(--brass)}}
+.carry h2{{font:500 11px/1.4 var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--brass);margin-bottom:8px}}
+.practice-steps{{display:grid;gap:12px;margin:18px 0}}
+.practice-steps>div{{display:grid;grid-template-columns:82px minmax(0,1fr);gap:10px}}
+.practice-steps dt{{font:500 11px/1.4 var(--mono);color:var(--bright);padding-top:4px}}
+.practice-steps dd{{font-size:1rem;overflow-wrap:anywhere}}
+.trail-content .action{{margin:12px 0 18px}}
 .return,.trail{{margin-top:26px;border-block:1px solid var(--line)}}summary{{padding:22px 0;cursor:pointer;color:var(--bright);font-family:var(--display);font-size:23px;line-height:1.3}}summary::marker{{color:var(--brass)}}summary small{{display:block;color:var(--dim);font-family:var(--body);font-size:14px;font-weight:400;line-height:1.5;margin:8px 0 0 20px}}.evening-entry{{padding:0 0 24px}}.night-question{{font-family:var(--display);font-size:22px;line-height:1.5;margin-bottom:22px}}.private-note label{{display:block;font-size:15px;margin-bottom:10px}}textarea{{width:100%;resize:vertical;background:var(--paper2);border:1px solid var(--line);color:var(--ink);font:16px/1.6 var(--body);padding:16px;min-height:120px;border-radius:2px}}.note-privacy,.note-status,.trail-empty{{font-size:13px;color:var(--dim);line-height:1.6;margin-top:10px}}.note-actions{{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}}.note-actions button{{min-height:44px;padding:10px 15px;background:var(--paper2);border:1px solid var(--line);border-radius:2px;color:var(--ink);font:14px var(--body);cursor:pointer}}.note-actions button:hover{{border-color:var(--brass)}}:focus-visible{{outline:2px solid var(--bright);outline-offset:4px}}.trail-intro{{font-size:14px;color:var(--dim);margin-bottom:16px}}.trail-list{{list-style:none}}.trail-list>li{{border-top:1px solid var(--line)}}.trail-list summary{{font:16px/1.5 var(--body);padding:17px 0}}.trail-content{{padding-bottom:22px}}.trail-voices{{font-family:var(--mono);font-size:11px;line-height:1.8;color:var(--dim);overflow-wrap:anywhere}}.trail-question{{font-family:var(--display);font-size:22px;line-height:1.5;margin-top:16px}}[hidden]{{display:none!important}}
-footer{{margin-top:70px;padding-top:30px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--dim);line-height:1.75}}footer p{{margin-bottom:10px}}footer strong{{color:var(--bright);font-weight:500}}@media(max-width:680px){{.wrap{{padding:0 18px}}.open-grid{{grid-template-columns:1fr}}.card-link{{min-height:0}}.question-card{{padding:28px 22px 30px}}.reading{{margin-top:58px;padding-top:46px}}.verse{{padding-left:20px}}.echo{{padding:27px 22px}}.carry{{padding:24px 22px}}.practice-steps>div{{grid-template-columns:1fr;gap:5px}}.practice-steps dt{{padding-top:0}}}}
+.edition-options{{border-top:1px solid var(--line)}}
+.edition-options>details,.edition-options footer{{margin:0;border:0;border-bottom:1px solid var(--line)}}
+.edition-options>details>summary,.about>summary{{padding:13px 0;font-size:1.15rem}}
+.read-deeper>summary small{{display:inline;font-size:.8rem;margin:0 0 0 9px}}
+.deeper-content{{padding:4px 0 18px}}
+.deeper-content .reading,.confluence{{padding:16px 0 0;margin:0 0 20px;border-top:1px solid var(--line)}}
+.confluence p{{color:var(--dim);font-size:1.075rem;line-height:1.55}}
+.about-copy{{padding:3px 0 18px;font-size:.9rem;color:var(--dim);max-width:70ch}}
+.about-copy p+p{{margin-top:10px}}
+.about-copy strong{{color:var(--bright)}}
+@media(max-width:680px){{
+.wrap{{padding:0 18px}}.top{{padding:26px 0 17px}}.top h1{{font-size:clamp(2rem,6.7vw,2.7rem)}}
+.open-grid{{grid-template-columns:1fr;gap:7px}}.card-link{{min-height:0;padding:10px 13px;position:relative}}
+.card-link .go{{position:absolute;right:12px;top:50%;margin:0;transform:translateY(-50%)}}
+.card-link h2{{padding-right:58px}}.verse{{padding-left:12px}}.carry{{padding:15px 16px}}
+.read-deeper>summary small{{display:block;margin:2px 0 0 16px}}
+}}
 .foundation{{margin-top:18px;border-top:1px solid var(--line)}}.foundation summary{{font-size:17px}}.foundation section{{margin:22px 0}}.foundation h3{{font:500 15px/1.5 var(--body);color:var(--bright);margin-bottom:7px}}.foundation ul{{padding-left:20px}}.foundation li{{margin:8px 0}}.foundation p,.foundation li{{font:13px/1.75 var(--body)}}
 </style><link rel="stylesheet" href="/jdb-site-navigation.css"><script src="/jdb-site-navigation.js" defer></script></head><body>
 {site_navigation}
-<div class="wrap">
-<header class="top" data-discipline-date="{day.isoformat()}"><div class="kicker">One question · rotating voices · one day at a time</div><h1>Every 24 Hours,<br>Begin Again.</h1><div class="date">{date_string}</div>{fallback_notice}</header>
+<main class="wrap">
+<header class="top" data-discipline-date="{day.isoformat()}"><h1>Every 24 Hours, Begin Again.</h1><div class="date"><time datetime="{day.isoformat()}">{date_string}</time></div>{fallback_notice}</header>
+{lead_html}
+<section class="carry" aria-labelledby="practice-heading">
+<h2 id="practice-heading">Into the Day</h2>
+<p class="action"><strong>Try today.</strong> {esc(editorial.get("daily_action", PRACTICE_DEFAULTS["daily_action"]))}</p>
+</section>
 <nav class="open-grid" aria-label="Recovery readings">
 <a class="card-link" href="{LINKS['aa_reflection']}" target="_blank" rel="noopener"><div class="label">Alcoholics Anonymous</div><h2>Daily Reflection</h2><div class="go">Open ↗</div></a>
 <a class="card-link" href="{LINKS['hazelden']}" target="_blank" rel="noopener"><div class="label">Hazelden Betty Ford</div><h2>Twenty-Four Hours</h2><div class="go">Open ↗</div></a>
 <a class="card-link" href="{LINKS['grapevine']}" target="_blank" rel="noopener"><div class="label">AA Grapevine</div><h2>Quote of the Day</h2><div class="go">Open ↗</div></a></nav>
-<section class="question-card" aria-labelledby="daily-question"><div class="label">01 · The question · {esc(theme['label'])}</div><h2 id="daily-question">{esc(editorial['daily_question'])}</h2></section>
-{lead_html}
+<div class="edition-options">
+<details class="read-deeper"><summary>Read deeper <small>{esc(companion['source']['label'])}, {esc(echo['source']['label'])} &amp; Confluence</small></summary>
+<div class="deeper-content">
 {companion_html}
 {echo_html}
-<section class="confluence" aria-labelledby="confluence-heading"><div class="eyebrow">05 · The Confluence</div><h2 id="confluence-heading">Where they meet.<br>Where they part.</h2><p>{esc(editorial['confluence'])}</p></section>
-{practice_html}
+<section class="confluence" aria-labelledby="confluence-heading"><h2 id="confluence-heading">Confluence</h2><p>{esc(editorial['confluence'])}</p></section>
+</div></details>
 <details class="return"><summary>Return Tonight<small>Revisit today's question: what I noticed, tried, or still wonder about.</small></summary>{evening_html}</details>
 <details class="trail"><summary>Seven-Day Trail<small>Return to a question, a voice, or a small act of willingness.</small></summary><p class="trail-intro">The past seven calendar days, newest first. Each day holds its latest generated reading; new practice prompts collect from this update onward.</p>{trail_html}</details>
-<footer>
+<footer><details class="about"><summary>About the readings</summary><div class="about-copy">
 <p><strong>What you read:</strong> three selections—a lead, a companion, and a short Echo—from a local library of Tao Te Ching (James Legge, 1891), Chuang Tzu (Herbert A. Giles, 1889), Epictetus (George Long), <a href="https://accesstoinsight.org/tipitaka/kn/dhp/dhp.intro.budd.html">Dhammapada (Acharya Buddharakkhita; 423 verses)</a>, <a href="https://www.gutenberg.org/ebooks/1322">Walt Whitman's <em>Leaves of Grass</em></a>, Heraclitus (John Burnet), and <a href="https://www.gutenberg.org/ebooks/3600">Montaigne's <em>Essays</em> (Charles Cotton translation, W. C. Hazlitt edition, 1877)</a>. The Dhammapada translation is copyrighted and conditionally licensed for free redistribution; the other editions are public domain in the USA. Verse, poetry, and Montaigne prose excerpts preserve consecutive complete verses, stanzas, or sentences, with excerpt ranges shown. Montaigne's older wording and any embedded edition notes are retained, not silently modernized. Daily Reflection, Twenty-Four Hours, and Grapevine remain links to their publishers.</p>
-<p><strong>How the rotation works:</strong> all seven voices can lead, accompany, or provide the Echo. Tao has no reserved share, and no author appears twice in one edition. Recent published use balances the voices before the day's theme guides passage choice: the least-used lead voices get priority, while companion and Echo pools favor lower total exposure. Each eligible Echo voice offers the same maximum number of candidates. This is balanced opportunity over time, not a promised percentage or fixed weekday timetable. Balance starts with this format; older history does not create catch-up quotas. Recent reading units are excluded for 56 days when unused material remains; an excerpt counts as its whole reading unit. Retired sources remain available only in previously saved history.</p>
-<p><strong>How questions stay open:</strong> a varied starting theme is randomly drawn from a menu spanning five of ten theme families; the foundation contains 40 lenses. Recent lens choices are deprioritized for 14 days. Soft word hints and curated Montaigne tags guide a bounded search through fresh readings, but never exclude an author. These hints are not a semantic guarantee. The editor reads the actual selections and can follow a better-supported lens or an unexpected discovery instead. Exact recent AI questions are rejected. Surrender is one possibility, not the organizing theme. The Confluence may find resonance, disagreement, or separate invitations without forcing the voices together.</p>
-<p><strong>How the practice unfolds:</strong> one question opens the morning; Notice, Surrender, and Act carry it into an ordinary encounter. Surrender is a chance to set down an assumption, demand, or habit—not a requirement that every author teach surrender or speak of God. Return Tonight follows that day's particular question and offers a browser-only note. The Seven-Day Trail retains what was actually saved, including older voices.</p>
-<p><strong>How AI is used:</strong> Anthropic {MODEL_LABEL} (<code>{MODEL}</code>) receives the proposed theme, already-selected lead and companion, a varied lens menu, recent public questions, and exposure-balanced Echo candidates. It selects the Echo and a text-supported lens, then writes the opening question, notes, Confluence, Notice and Surrender questions, daily action, and evening question. It cannot replace the lead or companion or override the balanced Echo pool. If AI editorial is unavailable, fresh readings remain with clearly labelled authored reflection prompts and a word-hint-guided Echo, not invented interpretation. This finite authored question bank can repeat if exhausted by many reruns. AI does not write, paraphrase, or alter the source readings. Evening notes stay only in this browser and device; they never enter the generator or AI.</p>
+<p><strong>Rotation.</strong> All seven voices can lead. Every seven published editions, each voice appears once as the lead, once as Companion, and once as Echo. That gives each voice one seventh of every role (about 14.3%). A varied daily theme guides passage choice within each assigned voice. Recent passages are skipped for 56 days when unused material remains.</p>
+<p><strong>The morning practice.</strong> Read the lead slowly. <em>In brief</em> explains a detail from the passage in two sentences. <em>Reflect</em> turns that detail into a question you can sit with, and <em>Try today</em> gives you one way to live that question. Surrender is one of many possible themes. <em>Read deeper</em> opens the Companion, Echo, and Confluence, where the voices can meet, differ, or offer separate insights.</p>
+<p><strong>How AI is used.</strong> Anthropic {MODEL_LABEL} (<code>{MODEL}</code>) receives the selected lead and Companion, a varied lens menu, recent public questions, and excerpt choices from the day’s assigned Echo author. It chooses the Echo excerpt and writes the summary, reflection, practice, Confluence, and evening question. The rotation assigns all authors. The original readings come from the credited editions. If AI is unavailable, the page labels the fixed reflection prompts and still publishes fresh passages. Return Tonight saves notes only in this browser. The Seven-Day Trail holds recent questions and practices.</p>
 {foundation_html}
 <details class="foundation"><summary>Dhammapada attribution &amp; license</summary><p><em>The Dhammapada: The Buddha's Path of Wisdom</em>, translated by Acharya Buddharakkhita. Buddhist Publication Society, 1985; Access to Insight transcription. Source wording is preserved; reading groupings, question lenses, and commentary are editorial additions derived from this source.</p><p>{dhamma_license}</p></details>
-<p>Daily Discipline · jdb-builds.com · generated fresh each morning</p>
-</footer></div><script src="practice.js" defer></script></body></html>"""
+</div></details></footer>
+</div></main><script src="practice.js" defer></script></body></html>"""
 
 
 def record_history(state, lead, companion, echo, editorial=None, day=None, mode="ai"):
     today = day or datetime.datetime.now(TIMEZONE).date()
     history = list(state.get("history", []))
-    history.append(history_entry(lead, companion, echo, editorial, today, mode))
+    history.append(history_entry(lead, companion, echo, editorial, today, mode, state))
     cutoff = today - datetime.timedelta(days=MAX_HISTORY_ENTRIES)
     retained = []
     for entry in history:

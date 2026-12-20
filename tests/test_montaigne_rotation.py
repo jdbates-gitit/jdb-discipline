@@ -8,7 +8,7 @@ from unittest.mock import patch
 import discipline_dashboard as discipline
 from build_montaigne import parse
 from question_foundation import THEMES_BY_ID
-from reading_rotation import SELECTION_VERSION, THEME_HINTS, daily_history, fair_source_pool, theme_score
+from reading_rotation import SELECTION_VERSION, THEME_HINTS, daily_history, rotation_position, theme_score
 
 
 class MontaigneRotationTests(unittest.TestCase):
@@ -40,16 +40,18 @@ class MontaigneRotationTests(unittest.TestCase):
         self.assertTrue(entry["source_url"].endswith("#essay"))
 
     def test_old_quota_and_future_entries_do_not_create_catchup_debt(self):
-        sources = discipline.READING_SOURCES
         history = [{"date": self.day.isoformat(), "lead": "tao:1"},
                    {"date": "2026-11-30", "lead": "montaigne:any", "selection_version": SELECTION_VERSION}]
-        self.assertEqual(len(fair_source_pool(sources, {"history": history}, self.day, "lead")), 7)
+        self.assertEqual(rotation_position({"history": history}, self.day), 0)
 
     def test_manual_reruns_count_only_the_latest_edition_per_day(self):
-        history = [{"date": self.day.isoformat(), "lead": source + ":a", "selection_version": SELECTION_VERSION}
+        history = [{"date": self.day.isoformat(), "lead": source + ":a",
+                    "selection_version": SELECTION_VERSION, "rotation_position": 6}
                    for source in ("tao", "montaigne")]
         self.assertEqual(len(daily_history({"history": history}, self.day)), 1)
         self.assertEqual(daily_history({"history": history}, self.day)[0]["lead"], "montaigne:a")
+        self.assertEqual(rotation_position({"history": history}, self.day), 6)
+        self.assertEqual(rotation_position({"history": history}, self.day + datetime.timedelta(days=3)), 7)
 
     def test_theme_search_prefers_matching_fresh_excerpt_without_changing_words(self):
         source = {"id": "test", "label": "Test"}
@@ -60,7 +62,7 @@ class MontaigneRotationTests(unittest.TestCase):
         self.assertEqual(reading["passage_text"], entries["a"])
 
     def test_simulated_140_day_rotation_has_no_starved_voice_or_same_day_duplicate(self):
-        state, counts, leads = {"history": []}, Counter(), Counter()
+        state, counts = {"history": []}, [Counter() for _ in range(3)]
         with patch.object(discipline, "random", random.Random(840)):
             for offset in range(140):
                 day = self.day + datetime.timedelta(days=offset)
@@ -74,14 +76,16 @@ class MontaigneRotationTests(unittest.TestCase):
                 echo = candidates[0]
                 ids = [r["source"]["id"] for r in (lead, companion, echo)]
                 self.assertEqual(len(set(ids)), 3)
-                counts.update(ids)
-                leads.update(ids[:1])
+                for count, voice in zip(counts, ids):
+                    count.update([voice])
                 self.assertTrue(all(n <= 4 for n in Counter(c["source"]["id"] for c in candidates).values()))
                 for reading in (lead, companion, echo):
                     self.assertNotIn(reading["passage_id"], discipline.recent_passage_ids(state, reading["source"]["id"], day))
-                state["history"].append(discipline.history_entry(lead, companion, echo, day=day))
-        self.assertEqual(set(leads.values()), {20})
-        self.assertLessEqual(max(counts.values()) - min(counts.values()), 3)
+                state["history"].append(discipline.history_entry(lead, companion, echo, day=day, state=state))
+                if offset % 7 == 6:
+                    for count in counts:
+                        self.assertEqual(len(count), 7)
+                        self.assertEqual(set(count.values()), {(offset + 1) // 7})
 
     def test_prompt_proposes_theme_without_forcing_author_agreement(self):
         lead = discipline.pick_lead({}, self.day)

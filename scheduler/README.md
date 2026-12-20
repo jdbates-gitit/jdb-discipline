@@ -1,22 +1,14 @@
 # Daily Discipline morning freshness controller
 
-## October 31 seven-voice release
+## Current morning layout and rotation
 
-Owner reviewed the local prototype and approved publication: Montaigne joins the library;
-all seven authors can lead, accompany, or Echo. No Tao percentage is reserved.
-A proposed theme from the existing 40-lens map guides soft word-hint retrieval.
-History first balances least-used lead voices and total companion/Echo exposure;
-the editor may follow a different supported lens or allow disagreement.
-`reading_rotation.py` versions new balance history so the old four-author lead
-cycle does not create catch-up debt. Passage freshness still uses all history.
-Manual reruns count only their last edition per day for exposure balancing.
-`build_montaigne.py` manually archives 43 curated Cotton/Hazlitt prose paragraphs
-as consecutive complete-sentence excerpts. It is not a daily network dependency.
-Local examples are labelled assistant-authored commentary, not Claude API runs.
-The release uses the existing GitHub-to-Pages path and one deliberate refresh.
-The matching landing card and generated footer describe the seven-voice flow.
-Existing reading history is preserved; workflow, cron, and provider configuration
-stay unchanged. Local inspection files are not copied into production output.
+Each seven-edition cycle gives every source one lead, one Companion, and one
+Echo slot. Theme hints guide excerpt selection within each voice. A manual
+refresh reuses the day's rotation position, and missed days consume no slot.
+The morning practice follows one detail from the lead through a two-sentence
+summary, a reflection question, and a small practice. Additional voices and
+Confluence are available under Read deeper. The checker also recognizes the
+previous layout during the rollout.
 
 ## Existing production controller and prior release evidence
 
@@ -51,7 +43,7 @@ for daylight saving. It acts only from **1:15 through 6:45 a.m. Houston time**.
 
 1. Read the custom domain, bypassing ordinary browser/cache reuse.
 2. Require today's freshness contract AND three nonempty source readings,
-   the opening question, Confluence, Notice/Surrender/Act, evening question,
+   the lead summary, reflection, practice, Confluence, evening question,
    Seven-Day Trail, and a complete HTML document.
 3. If the live page is fresh, do nothing. A fixed-prompt fallback is fresh but
    is recorded distinctly from AI editorial.
