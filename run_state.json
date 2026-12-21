@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "morning": true,
   "history": [
     {
@@ -1632,6 +1632,27 @@
       "daily_action": "In one conversation where I'm tempted to soften or qualify what I truly think, notice whether caution serves the other person or serves my comfort.",
       "evening_question": "What did I actually protect today\u2014a person I spoke with honestly, or an image of myself as someone who speaks honestly?",
       "selection_theme": "paradox"
+    },
+    {
+      "date": "2026-12-21",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 1,
+      "lead": "heraclitus:104",
+      "lead_title": "Fragment 104",
+      "companion": "epictetus:LII",
+      "companion_title": "Encheiridion LII",
+      "echo": "dhammapada:v407_409",
+      "echo_title": "The Holy Man \u00b7 verses 407\u2013409",
+      "editorial_mode": "fixed",
+      "daily_question": "What might I hear if I leave one ordinary moment unfilled today?",
+      "carry_question": "",
+      "question_theme": "stillness",
+      "question_family": "attention",
+      "question_style": "experiment",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "I\u2019ll carry the line and this question into one ordinary moment today. I\u2019ll pause and notice what the words help me see.",
+      "evening_question": "What did I notice or try today, and what remains honestly unresolved for me?",
+      "selection_theme": "stillness"
     }
   ]
 }
