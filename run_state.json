@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "morning": true,
   "history": [
     {
@@ -1653,6 +1653,27 @@
       "daily_action": "I\u2019ll carry the line and this question into one ordinary moment today. I\u2019ll pause and notice what the words help me see.",
       "evening_question": "What did I notice or try today, and what remains honestly unresolved for me?",
       "selection_theme": "stillness"
+    },
+    {
+      "date": "2026-12-22",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 2,
+      "lead": "whitman:rolling_earth_3",
+      "lead_title": "A Song of the Rolling Earth \u00b7 section 3 \u00b7 excerpt, stanza 7",
+      "companion": "chuangtzu:8",
+      "companion_title": "Joined Toes \u00b7 excerpt",
+      "echo": "tao:9",
+      "echo_title": "Chapter 9",
+      "editorial_mode": "ai",
+      "daily_question": "What have I been expecting to find that is actually already here, simpler and closer than I thought?",
+      "carry_question": "",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "honesty",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "In one ordinary moment today\u2014a conversation, a task, a view\u2014notice what is actually in front of you before naming what it should mean or become.",
+      "evening_question": "When I stopped anticipating and just noticed, what was different from what I expected?",
+      "selection_theme": "humility"
     }
   ]
 }
