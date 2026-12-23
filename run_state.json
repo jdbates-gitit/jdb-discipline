@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "morning": true,
   "history": [
     {
@@ -1674,6 +1674,29 @@
       "daily_action": "In one ordinary moment today\u2014a conversation, a task, a view\u2014notice what is actually in front of you before naming what it should mean or become.",
       "evening_question": "When I stopped anticipating and just noticed, what was different from what I expected?",
       "selection_theme": "humility"
+    },
+    {
+      "date": "2026-12-23",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 3,
+      "lead": "epictetus:XXV",
+      "lead_title": "Encheiridion XXV \u00b7 excerpt",
+      "companion": "dhammapada:v182_184",
+      "companion_title": "The Buddha \u00b7 verses 182\u2013184",
+      "echo": "montaigne:b3_of_repentance_p3",
+      "echo_title": "Of Repentance \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 3 \u00b7 sentence 1\u20132",
+      "prayer_line": "source",
+      "prayer_position": 0,
+      "editorial_mode": "fixed",
+      "daily_question": "Who am I reducing to a role today instead of meeting as a whole person?",
+      "carry_question": "",
+      "question_theme": "equality",
+      "question_family": "belonging",
+      "question_style": "tension",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "I\u2019ll carry the line and this question into one ordinary moment today. I\u2019ll pause and notice what the words help me see.",
+      "evening_question": "What did I notice or try today, and what remains honestly unresolved for me?",
+      "selection_theme": "equality"
     }
   ]
 }
