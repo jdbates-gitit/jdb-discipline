@@ -46,9 +46,9 @@ def prayer_plan(state, day):
 
 
 def render_prayer(line):
-    highlighted = escape(PRAYER_LINES[line]).replace("\\n", " ")
-    full_prayer = "\\n".join(
-        "<p>" + escape(text).replace("\\n", "<br>") + "</p>"
+    highlighted = escape(PRAYER_LINES[line]).replace("\n", " ")
+    full_prayer = "\n".join(
+        "<p>" + escape(text).replace("\n", "<br>") + "</p>"
         for text in PRAYER_LINES.values()
     )
     return f"""<section class="morning-prayer" aria-labelledby="prayer-heading">

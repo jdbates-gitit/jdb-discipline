@@ -72,6 +72,8 @@ class FreshnessTests(unittest.TestCase):
             self.assertEqual(validate_page(page, DAY)["prayer_line"], line)
             body = page.split('<details class="full-prayer">', 1)[1].split("</details>", 1)[0]
             self.assertIn("<p>Amen.</p>", body)
+            self.assertNotIn(r"\n", body)
+            self.assertIn("things emerge,<br>may Your sacred presence", body)
             contents.append(body)
             with self.assertRaises(ValueError):
                 validate_page(page.replace("<p>Amen.</p>", ""), DAY)
