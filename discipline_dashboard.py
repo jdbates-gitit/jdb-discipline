@@ -383,10 +383,6 @@ def validate_editorial(result, echo_candidates, plan=None):
         raise ValueError("Try today must be one short practice.")
     if len(result["confluence"].split()) > 85:
         raise ValueError("Confluence must fit in a short paragraph.")
-    if plan and result.get("prayer_match") is not None:
-        match = result["prayer_match"]
-        if not isinstance(match, str) or match not in plan.get("prayer_lines", ()):
-            raise ValueError("Prayer match must be an offered line key or null.")
     for key in required:
         result[key] = result[key].strip()
     return result, resolve_echo_candidate(echo_candidates, result["echo_key"])
@@ -416,7 +412,7 @@ A prayer line appears above the lead reading. Decide the reflection's focus from
 If one offered line clearly deepens that same specific thought, return its key in "prayer_match".
 In that case, let Reflect or Try today pick up the shared thought in plain language. Keep the lead
 summary grounded in the source, and allow the reading and prayer to speak in their own language.
-Choose null when the fit is weak, broad, or requires steering the reading toward the prayer.
+Use the JSON value null when the fit is weak, broad, or requires steering the reading toward the prayer.
 With null, write the morning without referring to the prayer. Never rewrite the prayer.
 """ if prayer_menu else ""
     prayer_field = '\n  "prayer_match": "One offered prayer line key, or null for no natural fit.",' if prayer_menu else ""
@@ -825,7 +821,8 @@ def main():
 
     editorial, echo, mode = generate_editorial(lead, companion, echo_candidates, day, plan)
     editorial["selection_theme"] = theme["id"]
-    editorial["prayer_line"] = editorial.get("prayer_match") or plan["prayer_lines"][0]
+    match = editorial.get("prayer_match")
+    editorial["prayer_line"] = match if match in plan["prayer_lines"] else plan["prayer_lines"][0]
     editorial["prayer_position"] = prayer_position
 
     log(f"Echo: {echo['source']['label']} — {echo['passage_id']}")

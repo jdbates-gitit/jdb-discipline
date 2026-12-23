@@ -64,16 +64,11 @@ class FreshnessTests(unittest.TestCase):
             if (offset + 1) % len(PRAYER_LINES) == 0:
                 self.assertEqual(set(chosen[-len(PRAYER_LINES):]), set(PRAYER_LINES))
 
-    def test_lead_match_must_be_available_and_full_prayer_is_fixed(self):
-        plan = discipline.question_plan({}, DAY)
-        plan["prayer_lines"] = ("release", "participation")
-        for invalid in ("belonging", [], 123):
-            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
-                discipline.validate_editorial(dict(self.editorial, question_theme="open_reading", prayer_match=invalid), self.readings[2:], plan)
+    def test_full_prayer_is_fixed_when_highlight_changes(self):
         contents = []
-        for line in plan["prayer_lines"]:
-            editorial, _ = discipline.validate_editorial(dict(self.editorial, question_theme="open_reading", prayer_match=line), self.readings[2:], plan)
-            page = discipline.build_html(*self.readings, dict(editorial, prayer_line=line, prayer_position=0), day=DAY, mode="fixed")
+        for line in ("release", "participation"):
+            editorial = dict(self.editorial, prayer_line=line, prayer_position=0)
+            page = discipline.build_html(*self.readings, editorial, day=DAY, mode="fixed")
             self.assertEqual(validate_page(page, DAY)["prayer_line"], line)
             body = page.split('<details class="full-prayer">', 1)[1].split("</details>", 1)[0]
             self.assertIn("<p>Amen.</p>", body)
@@ -81,6 +76,23 @@ class FreshnessTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_page(page.replace("<p>Amen.</p>", ""), DAY)
         self.assertEqual(contents[0], contents[1])
+
+    def test_generation_uses_available_match_or_rotates_without_one(self):
+        today = datetime.datetime.now(discipline.TIMEZONE).date()
+        for suggestion, expected in (("release", "release"), (None, "source"), ("unavailable", "source")):
+            with self.subTest(suggestion=suggestion), tempfile.TemporaryDirectory() as directory:
+                output, state = Path(directory) / "index.html", Path(directory) / "state.json"
+                editor = dict(self.editorial, prayer_match=suggestion)
+                readings = self.readings
+                with patch.object(discipline, "OUTPUT_FILE", output), patch.object(discipline, "STATE_FILE", state), \
+                        patch.object(discipline, "pick_lead", return_value=readings[0]), \
+                        patch.object(discipline, "pick_companion", return_value=readings[1]), \
+                        patch.object(discipline, "pick_echo_candidates", return_value=readings[2:]), \
+                        patch.object(discipline, "generate_editorial", return_value=(editor, readings[2], "ai")), \
+                        patch.dict(os.environ, {"RUN_NOW": "0", "EXPECTED_DATE": ""}):
+                    discipline.main()
+                self.assertEqual(validate_page(output.read_text(encoding="utf-8"), today)["prayer_line"], expected)
+                self.assertEqual(json.loads(state.read_text(encoding="utf-8"))["history"][-1]["prayer_line"], expected)
 
     def test_yesterday_date_is_not_fresh(self):
         with self.assertRaises(ValueError):
