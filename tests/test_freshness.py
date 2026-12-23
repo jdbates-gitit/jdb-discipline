@@ -13,6 +13,7 @@ from unittest.mock import patch
 sys.modules.setdefault("anthropic", types.SimpleNamespace())
 import discipline_dashboard as discipline
 from freshness import validate_page
+from morning_prayer import PRAYER_LINES, prayer_plan
 
 
 DAY = datetime.date(2026, 10, 6)
@@ -46,6 +47,40 @@ class FreshnessTests(unittest.TestCase):
         page = discipline.build_html(*self.readings, self.editorial, day=DAY)
         self.assertEqual(validate_page(page, DAY)["editorial_mode"], "ai")
         self.assertNotIn('id="editorial-status"', page)
+
+    def test_prayer_rotates_every_line_and_same_day_retries_keep_the_line(self):
+        state = {"history": [{"date": DAY.isoformat(), "lead": "tao:1"}]}
+        chosen = []
+        for offset in range(3 * len(PRAYER_LINES)):
+            day = DAY + datetime.timedelta(days=2 * offset)
+            position, options = prayer_plan(state, day)
+            self.assertEqual(position, offset)
+            line = options[-1]  # A match can choose any offered line.
+            if chosen:
+                self.assertNotEqual(line, chosen[-1])
+            chosen.append(line)
+            state["history"].append({"date": day.isoformat(), "prayer_position": position, "prayer_line": line})
+            self.assertEqual(prayer_plan(state, day), (position, (line,)))
+            if (offset + 1) % len(PRAYER_LINES) == 0:
+                self.assertEqual(set(chosen[-len(PRAYER_LINES):]), set(PRAYER_LINES))
+
+    def test_lead_match_must_be_available_and_full_prayer_is_fixed(self):
+        plan = discipline.question_plan({}, DAY)
+        plan["prayer_lines"] = ("release", "participation")
+        for invalid in ("belonging", [], 123):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                discipline.validate_editorial(dict(self.editorial, question_theme="open_reading", prayer_match=invalid), self.readings[2:], plan)
+        contents = []
+        for line in plan["prayer_lines"]:
+            editorial, _ = discipline.validate_editorial(dict(self.editorial, question_theme="open_reading", prayer_match=line), self.readings[2:], plan)
+            page = discipline.build_html(*self.readings, dict(editorial, prayer_line=line, prayer_position=0), day=DAY, mode="fixed")
+            self.assertEqual(validate_page(page, DAY)["prayer_line"], line)
+            body = page.split('<details class="full-prayer">', 1)[1].split("</details>", 1)[0]
+            self.assertIn("<p>Amen.</p>", body)
+            contents.append(body)
+            with self.assertRaises(ValueError):
+                validate_page(page.replace("<p>Amen.</p>", ""), DAY)
+        self.assertEqual(contents[0], contents[1])
 
     def test_yesterday_date_is_not_fresh(self):
         with self.assertRaises(ValueError):

@@ -5,16 +5,19 @@ import html
 import json
 import re
 
+from morning_prayer import PRAYER_LINES, render_prayer
+
 VERSION = 1
 ROLES = ("lead", "companion", "echo")
 
 
-def manifest_script(readings, day, mode):
+def manifest_script(readings, day, mode, prayer_line):
     manifest = {
         "version": VERSION,
         "layout": "morning-reading",
         "date": day.isoformat(),
         "editorial_mode": mode,
+        "prayer_line": prayer_line,
         "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "selections": {role: reading["selection_key"] for role, reading in zip(ROLES, readings)},
     }
@@ -41,6 +44,12 @@ def validate_page(page, day):
         raise ValueError("Missing current morning layout")
     if manifest.get("editorial_mode") not in ("ai", "fixed"):
         raise ValueError("Unknown editorial mode")
+    prayer_line = manifest.get("prayer_line")
+    if (
+        not isinstance(prayer_line, str) or prayer_line not in PRAYER_LINES
+        or page.count(render_prayer(prayer_line)) != 1
+    ):
+        raise ValueError("Missing or incomplete morning prayer")
     selections = manifest.get("selections", {})
     if not isinstance(selections, dict) or set(selections) != set(ROLES):
         raise ValueError("Three distinct reading selections are required")
