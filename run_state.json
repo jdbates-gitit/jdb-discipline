@@ -1697,6 +1697,29 @@
       "daily_action": "I\u2019ll carry the line and this question into one ordinary moment today. I\u2019ll pause and notice what the words help me see.",
       "evening_question": "What did I notice or try today, and what remains honestly unresolved for me?",
       "selection_theme": "equality"
+    },
+    {
+      "date": "2026-12-23",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 3,
+      "lead": "epictetus:XXXIX",
+      "lead_title": "Encheiridion XXXIX",
+      "companion": "dhammapada:v128_128",
+      "companion_title": "Evil \u00b7 verses 128",
+      "echo": "montaigne:b3_of_repentance_p6",
+      "echo_title": "Of Repentance \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 6 \u00b7 sentence 1\u20132",
+      "prayer_line": "source",
+      "prayer_position": 0,
+      "editorial_mode": "ai",
+      "daily_question": "When I reach for something today\u2014time, money, comfort, attention\u2014can I feel where the real measure ends and the gilding begins?",
+      "carry_question": "",
+      "question_theme": "integrity",
+      "question_family": "meaning",
+      "question_style": "notice",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "In one ordinary purchase, task, or decision today, pause and name what is actually needed versus what is added. Notice whether you feel the difference in your body or your reasoning.",
+      "evening_question": "What did I notice today about the difference between what I genuinely needed and what I added to it?",
+      "selection_theme": "impermanence"
     }
   ]
 }
