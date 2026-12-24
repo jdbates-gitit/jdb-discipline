@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "morning": true,
   "history": [
     {
@@ -1720,6 +1720,29 @@
       "daily_action": "In one ordinary purchase, task, or decision today, pause and name what is actually needed versus what is added. Notice whether you feel the difference in your body or your reasoning.",
       "evening_question": "What did I notice today about the difference between what I genuinely needed and what I added to it?",
       "selection_theme": "impermanence"
+    },
+    {
+      "date": "2026-12-24",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 4,
+      "lead": "chuangtzu:29",
+      "lead_title": "Robber Che \u00b7 excerpt",
+      "companion": "tao:67",
+      "companion_title": "Chapter 67",
+      "echo": "heraclitus:60",
+      "echo_title": "Fragment 60",
+      "prayer_line": "creation",
+      "prayer_position": 1,
+      "editorial_mode": "ai",
+      "daily_question": "When I catch myself arranging something today to look good or secure approval, what am I actually protecting?",
+      "carry_question": "",
+      "question_theme": "judgment",
+      "question_family": "agency",
+      "question_style": "encounter",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "Notice one moment where you hesitate before speaking or acting. Pause. Feel whether you are protecting your reputation or protecting the thing itself. Say or do it anyway, or don't\u2014but notice the difference.",
+      "evening_question": "Did I notice a moment today where I was arranging something for show, and what did I choose?",
+      "selection_theme": "presence"
     }
   ]
 }
