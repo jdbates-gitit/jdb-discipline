@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "morning": true,
   "history": [
     {
@@ -1743,6 +1743,29 @@
       "daily_action": "Notice one moment where you hesitate before speaking or acting. Pause. Feel whether you are protecting your reputation or protecting the thing itself. Say or do it anyway, or don't\u2014but notice the difference.",
       "evening_question": "Did I notice a moment today where I was arranging something for show, and what did I choose?",
       "selection_theme": "presence"
+    },
+    {
+      "date": "2026-12-25",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 5,
+      "lead": "dhammapada:v152_154",
+      "lead_title": "Old Age \u00b7 verses 152\u2013154",
+      "companion": "montaigne:b3_of_experience_p9",
+      "companion_title": "Of Experience \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 9 \u00b7 sentence 1\u20137",
+      "echo": "whitman:ferry_6",
+      "echo_title": "Crossing Brooklyn Ferry \u00b7 section 6 \u00b7 excerpt, stanza 2",
+      "prayer_line": "fullness",
+      "prayer_position": 2,
+      "editorial_mode": "ai",
+      "daily_question": "What have I been treating as growth that is really just accumulation\u2014more of the same without sight?",
+      "carry_question": "",
+      "question_theme": "begin_again",
+      "question_family": "practice",
+      "question_style": "honesty",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "Notice one moment today when you reach for something (time, information, approval) out of habit. Pause and ask whether you are actually seeing what you need, or just repeating a familiar motion.",
+      "evening_question": "When I paused in that moment today, did I actually see the structure differently, or did I just feel tired?",
+      "selection_theme": "begin_again"
     }
   ]
 }
