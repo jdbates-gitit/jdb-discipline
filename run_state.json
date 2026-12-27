@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "morning": true,
   "history": [
     {
@@ -1789,6 +1789,29 @@
       "daily_action": "In one conversation or task today, make one move toward what matters, then pause and feel whether you are pushing past a natural stopping point or genuinely listening for what comes next.",
       "evening_question": "What did I notice today about the difference between my pushing and something actually happening?",
       "selection_theme": "embodiment"
+    },
+    {
+      "date": "2026-12-27",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 7,
+      "lead": "chuangtzu:33",
+      "lead_title": "The Empire \u00b7 excerpt",
+      "companion": "heraclitus:105",
+      "companion_title": "Fragment 105",
+      "echo": "whitman:ferry_1",
+      "echo_title": "Crossing Brooklyn Ferry \u00b7 section 1",
+      "prayer_line": "release",
+      "prayer_position": 4,
+      "editorial_mode": "ai",
+      "daily_question": "When I insist on getting the name or detail exactly right today, what am I actually protecting or honoring?",
+      "carry_question": "",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "possibility",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "Notice one moment when you pause to correct, clarify, or get something precisely named. Feel whether you are serving the thing itself or defending a version of it.",
+      "evening_question": "Did getting it right today bring me closer to what mattered, or further into the correction itself?",
+      "selection_theme": "wonder"
     }
   ]
 }
