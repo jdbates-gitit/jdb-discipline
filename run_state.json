@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "morning": true,
   "history": [
     {
@@ -1811,6 +1811,29 @@
       "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
       "daily_action": "Notice one moment when you pause to correct, clarify, or get something precisely named. Feel whether you are serving the thing itself or defending a version of it.",
       "evening_question": "Did getting it right today bring me closer to what mattered, or further into the correction itself?",
+      "selection_theme": "wonder"
+    },
+    {
+      "date": "2026-12-28",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 8,
+      "lead": "dhammapada:v238_240",
+      "lead_title": "Impurity \u00b7 verses 238\u2013240",
+      "companion": "epictetus:XXVI",
+      "companion_title": "Encheiridion XXVI",
+      "echo": "montaigne:b2_of_books_p2",
+      "echo_title": "Of Books \u00b7 excerpt \u00b7 Book II \u00b7 paragraph 2 \u00b7 sentence 1",
+      "prayer_line": "belonging",
+      "prayer_position": 5,
+      "editorial_mode": "ai",
+      "daily_question": "What small impurity or cloudiness am I actually capable of seeing and touching today, as the smith sees his dross?",
+      "carry_question": "",
+      "question_theme": "wonder",
+      "question_family": "wonder",
+      "question_style": "experiment",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "Notice one moment where you catch yourself in a small habitual contraction\u2014impatience, posturing, complaint. Pause. Name it plainly, as a smith might examine a flaw, without judgment or haste.",
+      "evening_question": "When I paused to notice that small thing today, did I meet it as a problem to fix, or simply as something the smith might examine?",
       "selection_theme": "wonder"
     }
   ]
