@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "morning": true,
   "history": [
     {
@@ -1835,6 +1835,29 @@
       "daily_action": "Notice one moment where you catch yourself in a small habitual contraction\u2014impatience, posturing, complaint. Pause. Name it plainly, as a smith might examine a flaw, without judgment or haste.",
       "evening_question": "When I paused to notice that small thing today, did I meet it as a problem to fix, or simply as something the smith might examine?",
       "selection_theme": "wonder"
+    },
+    {
+      "date": "2026-12-29",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 9,
+      "lead": "heraclitus:52",
+      "lead_title": "Fragment 52",
+      "companion": "whitman:open_road_15",
+      "companion_title": "Song of the Open Road \u00b7 section 15",
+      "echo": "tao:40",
+      "echo_title": "Chapter 40",
+      "prayer_line": "participation",
+      "prayer_position": 6,
+      "editorial_mode": "ai",
+      "daily_question": "When I reach for something today\u2014approval, comfort, certainty, rest\u2014can I feel what makes it nourishing for me and what makes it destructive?",
+      "carry_question": "",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "notice",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "Notice one ordinary want today: a conversation you hope will go a certain way, a task you want to finish, a truth you want someone to hear. Pause and name what you're drawing from it, and what it might cost.",
+      "evening_question": "What did I notice today that I wanted, and was I able to see both what it offered and what it asked of me?",
+      "selection_theme": "craving"
     }
   ]
 }
