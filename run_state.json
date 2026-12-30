@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "morning": true,
   "history": [
     {
@@ -1858,6 +1858,29 @@
       "daily_action": "Notice one ordinary want today: a conversation you hope will go a certain way, a task you want to finish, a truth you want someone to hear. Pause and name what you're drawing from it, and what it might cost.",
       "evening_question": "What did I notice today that I wanted, and was I able to see both what it offered and what it asked of me?",
       "selection_theme": "craving"
+    },
+    {
+      "date": "2026-12-30",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 10,
+      "lead": "epictetus:XXXVII",
+      "lead_title": "Encheiridion XXXVII",
+      "companion": "montaigne:b3_of_repentance_p13",
+      "companion_title": "Of Repentance \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 13 \u00b7 sentence 1\u20133",
+      "echo": "chuangtzu:17",
+      "echo_title": "Autumn Floods \u00b7 excerpt",
+      "prayer_line": "source",
+      "prayer_position": 7,
+      "editorial_mode": "ai",
+      "daily_question": "What character or capability am I performing today that leaves the real work in front of me undone?",
+      "carry_question": "",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "possibility",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "Notice one moment today when you reach for a larger version of yourself. Pause. Feel what actual strength is available right now, and what one honest thing it could touch.",
+      "evening_question": "What did I notice about the difference between the strength I actually have and the character I tried to wear today?",
+      "selection_theme": "patience"
     }
   ]
 }
