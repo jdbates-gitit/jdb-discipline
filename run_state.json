@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "morning": true,
   "history": [
     {
@@ -1904,6 +1904,29 @@
       "daily_action": "In one conversation or task today, pause and ask what I might be missing or taking for granted. Notice what becomes visible when I admit I do not have the full picture.",
       "evening_question": "What did I notice today that I had not expected to find because I thought I already understood what was there?",
       "selection_theme": "courage"
+    },
+    {
+      "date": "2027-01-01",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 12,
+      "lead": "montaigne:b3_of_the_art_of_conference_p20",
+      "lead_title": "Of The Art Of Conference \u00b7 excerpt \u00b7 Book III \u00b7 paragraph 20 \u00b7 sentence 1\u20132",
+      "companion": "chuangtzu:22",
+      "companion_title": "Knowledge travels North \u00b7 excerpt",
+      "echo": "heraclitus:17",
+      "echo_title": "Fragment 17",
+      "prayer_line": "fullness",
+      "prayer_position": 9,
+      "editorial_mode": "ai",
+      "daily_question": "When I look closely at someone I have placed on a height today, what ordinary humanity do I actually see?",
+      "carry_question": "",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "experiment",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "Pick one person you regard as notably skilled, powerful, or admirable. Notice one small, ordinary thing about them\u2014tiredness, uncertainty, a physical need, a moment of doubt\u2014without dismissing their real gifts.",
+      "evening_question": "Did I notice the person more clearly, or did I mainly confirm what I already believed about them?",
+      "selection_theme": "patience"
     }
   ]
 }
