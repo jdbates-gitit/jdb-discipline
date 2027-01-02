@@ -1,5 +1,5 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "morning": true,
   "history": [
     {
@@ -1927,6 +1927,29 @@
       "daily_action": "Pick one person you regard as notably skilled, powerful, or admirable. Notice one small, ordinary thing about them\u2014tiredness, uncertainty, a physical need, a moment of doubt\u2014without dismissing their real gifts.",
       "evening_question": "Did I notice the person more clearly, or did I mainly confirm what I already believed about them?",
       "selection_theme": "patience"
+    },
+    {
+      "date": "2027-01-02",
+      "selection_version": "seven-voices-equal-v2",
+      "rotation_position": 13,
+      "lead": "tao:6",
+      "lead_title": "Chapter 6",
+      "companion": "dhammapada:v212_214",
+      "companion_title": "Affection \u00b7 verses 212\u2013214",
+      "echo": "epictetus:IV",
+      "echo_title": "Encheiridion IV \u00b7 excerpt",
+      "prayer_line": "nourishment",
+      "prayer_position": 10,
+      "editorial_mode": "ai",
+      "daily_question": "Where in my day today am I trying to fill or control something that might actually need to stay open?",
+      "carry_question": "",
+      "question_theme": "open_reading",
+      "question_family": "open",
+      "question_style": "honesty",
+      "surrender_question": "What assumption, demand, or familiar habit could I set down long enough to explore this question honestly?",
+      "daily_action": "In one conversation or decision today, notice the moment you want to push for a particular outcome. Pause. Feel what happens if you name what you want and then let it sit without forcing it forward.",
+      "evening_question": "When I paused today instead of pushing, what did I actually notice\u2014relief, restlessness, clarity, or something else?",
+      "selection_theme": "courage"
     }
   ]
 }
